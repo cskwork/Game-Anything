@@ -1,0 +1,172 @@
+{
+  "title": "이의 있습니다!",
+  "subtitle": "변호인 사건부",
+  "intro": "무죄 평결을 이끌어내세요. 규칙을 어긴 질문에는 이의를 제기하고 사유를 밝히며, 적법한 질문은 넘어가세요.",
+  "detail": "틀린 사유는 침묵보다 불리합니다. 미국 연방증거규칙(FRE 103)을 바탕으로 한 가상 법정입니다.",
+  "reaction": "반응 시간",
+  "easy": "여유 · 5초",
+  "normal": "표준 · 3.5초",
+  "hard": "숙련 · 2초",
+  "begin": "개정",
+  "continue": "첫 질문 듣기",
+  "act": "제{current}막 / 총 {total}막",
+  "question": "{current}/{total}문",
+  "actShort": "제{n}막",
+  "caseNumber": "제{number}사건",
+  "locked": "제1사건 완료 시 해금",
+  "roles": {
+    "judge": "판사",
+    "witness": "증인",
+    "prosecutor": "검사",
+    "player": "나"
+  },
+  "patience": "인내심",
+  "jury": "배심원",
+  "soundOn": "소리 켜짐",
+  "soundOff": "소리 꺼짐",
+  "once": "1회",
+  "juryDue": "{current}/{total}문",
+  "juryBehind": "열세",
+  "juryFinal": "마지막 기회",
+  "patienceLow": "최후 경고",
+  "causeContempt": "판사의 인내심이 바닥났습니다: 0 / 5.",
+  "causeJury": "배심원 점수가 {jury}점에 그쳤습니다. {total}문 종료 시 {target}점이 필요했습니다.",
+  "gallery": "방청석",
+  "streak": "연속 정답",
+  "listen": "경청",
+  "seconds": "{n}초",
+  "pass": "넘어가기",
+  "space": "␣",
+  "call": "먼저 외치고 사유를 고르세요",
+  "choose": "이의 사유를 고르세요.",
+  "object": "이의!",
+  "stall": "이의 있습니다! 음…",
+  "right": "인용",
+  "denied": "기각",
+  "denialSplash": "기각!",
+  "missed": "놓침",
+  "perfect": "완벽한 타이밍",
+  "objectionReason": "이의 있습니다! {reason}!",
+  "sustained": "이의 인용. 검사, 질문을 바꾸세요.",
+  "fullAdmitted": "이의 인용. 편집본은 배제합니다. 서기관, 양측이 출처를 확인한 증거 12B 전체 영상을 재생하세요.",
+  "cropAdmitted": "배심원이 증거 12A를 보았습니다. 방금 재생된 영상이 기록으로 남습니다.",
+  "recordLabel": "배심원 기록",
+  "emptyTrolley": "빈 손수레",
+  "exhibitNote": "증거 {id}",
+  "early": "기각. 아직 질문에 문제가 드러나지 않았습니다.",
+  "noGround": "기각. 변호인, 구체적인 이의 사유를 밝히세요.",
+  "wrongGround": "기각. 사유가 틀렸습니다, 변호인.",
+  "properQuestion": "기각. 적법한 질문입니다.",
+  "lastWarning": "기각. 변호인, 마지막 경고입니다.",
+  "noReason": "사유 미제시",
+  "wrongHead": "{said} 제기 · 정답은 {right} · 판사 인내심 −1",
+  "earlyHead": "너무 빨랐습니다 · 판사 인내심 −1",
+  "properHead": "넘어가야 할 질문입니다 · 판사 인내심 −1",
+  "missedHead": "{right} 이의를 제기할 수 있었습니다",
+  "goodHead": "적법한 질문. 의뢰인에게 유리한 답변입니다.",
+  "passedHead": "적법한 질문",
+  "premature": "너무 일찍 제기함",
+  "mistaken": "적법한 질문에 이의 제기함",
+  "didNotObject": "그냥 넘어감",
+  "said": "‘{said}’ 제기함",
+  "waitForGround": "사유가 드러난 뒤 ‘{right}’ 제기",
+  "groundsRule": "적시 이의에는 구체적인 사유가 필요합니다(FRE 103(a)(1)(B)). ",
+  "coachPass": "적법한 질문은 넘어가세요. <b>넘어가기</b> 또는 Enter를 누르세요.",
+  "coachCross": "지금은 <b>반대신문</b>입니다. 유도성 질문도 넘어가도 됩니다.",
+  "coachManager": "점장은 <b>그날 밤 가게에 없었습니다</b>. 추측을 요구하면 <b>4 직접 경험 없음</b>을 누르세요.",
+  "coachFirst": "{hint}? <b>{key} {reason}</b>을 누르세요.",
+  "helps": "변호 측에 유리한 답변입니다!",
+  "verdictSheet": "평결서",
+  "copy": "평결 복사",
+  "copied": "복사됨",
+  "copyFailed": "복사 실패",
+  "again": "다시 재판",
+  "nextCase": "제2사건 열기",
+  "docketBack": "사건부로",
+  "mistakeTitle": "복기할 판단",
+  "clean": "놓친 판단이 없습니다.",
+  "mistakeLine": "당신은 {wrong}. 올바른 판단: {right}.",
+  "stats": {
+    "sustained": "이의 인용",
+    "perfect": "완벽 타이밍",
+    "missed": "놓침",
+    "denied": "기각",
+    "streak": "최고 연속"
+  },
+  "verdicts": {
+    "contempt": [
+      "법정 모독",
+      "판사가 퇴정을 명했습니다. 다른 변호사가 {name}의 사건을 맡게 됩니다."
+    ],
+    "acquit": [
+      "무죄",
+      "배심원은 유죄를 확신하지 못했습니다. {name}은(는) 법정을 걸어 나갑니다."
+    ],
+    "hung": [
+      "평결 불일치",
+      "배심원 의견이 엇갈렸습니다. 사건은 다시 심리됩니다."
+    ],
+    "guilty": [
+      "유죄",
+      "검찰 측 증거가 그대로 기록에 남았고 배심원은 유죄를 인정했습니다."
+    ]
+  },
+  "reasons": {
+    "leading": [
+      "유도신문",
+      "질문 안에 답을 넣어둠"
+    ],
+    "hearsay": [
+      "전문증거",
+      "법정 밖 발언을 사실 입증에 사용"
+    ],
+    "relevance": [
+      "관련성 없음",
+      "쟁점 사실과 무관한 질문"
+    ],
+    "speculation": [
+      "직접 경험 없음",
+      "증인이 추측할 수밖에 없음"
+    ],
+    "character": [
+      "성향 증거",
+      "과거 행위로 성품만 입증하려 함"
+    ],
+    "expert": [
+      "전문가 범위 초과",
+      "자격·자료·방법이 결론을 못 뒷받침"
+    ],
+    "authentication": [
+      "진정성 미입증",
+      "제시된 증거물과의 연결 근거 부족"
+    ]
+  },
+  "people": {
+    "prosecutor": "검사 · 송란",
+    "clerk": "증인 · 허",
+    "coworker": "증인 · 왕",
+    "manager": "증인 · 류",
+    "judge": "저우 판사",
+    "player": "나 · 린이",
+    "registrar": "증인 · 선",
+    "dispatcher": "증인 · 정",
+    "custodian": "증인 · 페이",
+    "analyst": "증인 · 셰",
+    "juror0": "배심원",
+    "reporter1": "기자석 · 생중계",
+    "spec2": "방청석",
+    "stenographer": "서기관"
+  },
+  "chat": {
+    "waiting": "잘 들어보세요.\n아직 이상한 점 있나요?\n기다려 보세요.\n다음 질문 들어갑니다.",
+    "hot": "이의!\n방금 들었어요?\n지금이에요!\n변호사님 정신 차려요!\n바로 저 부분!\n잠깐, 뭐라고요?",
+    "falseAlarm": "이의!\n저건 괜찮은 건가요?\n어서 외쳐요!",
+    "sustained": "나이스!\n바로 그거예요!\n검사 표정 좀 보세요.\n변호인이 잡아냈어요!\n눈썰미 좋네요.",
+    "perfect": "완벽한 타이밍!\n반응 속도 대단해요.\n정확히 짚었네요.",
+    "overruled": "으악.\n사유가 틀렸어요!\n판사님 기분이 안 좋아요.\n진정해요, 변호사님.",
+    "missed": "저건 이의 걸었어야죠!\n기록에 들어가 버렸네요.\n배심원이 다 들었어요.\n아깝다.",
+    "passed": "잘 참았어요.\n저건 문제없죠.\n그냥 넘겨야 해요.",
+    "record": "손수레가 비어 있네요!\n상자가 아직 그대로 있어요!\n배심원이 전체 화면을 봤어요.",
+    "crop": "잠깐, 손수레 바닥은 어디 갔죠?\n저것만 보여준 건가요?"
+  }
+}

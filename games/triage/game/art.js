@@ -67,7 +67,7 @@
     stroke(pts, P.ink, w + 6); stroke(pts, color, w);
   }
   function text(value, x, y, scale, color, { display = false, align = 'left', lang = 'en', weight = 800 } = {}) {
-    const fam = display && lang === 'en' ? 'Anton, Impact, sans-serif' : '"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif';
+    const fam = display && lang === 'en' ? 'Anton, Impact, sans-serif' : '"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif';
     g.font = `${display && lang === 'en' ? 400 : weight} ${TYPE_BODY * scale}px ${fam}`;
     g.textBaseline = 'alphabetic'; g.textAlign = align; g.fillStyle = color; g.fillText(value, x, y);
   }

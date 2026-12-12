@@ -49,9 +49,10 @@ async function setLanguage(next) {
   lang = next;
   writeCopy();
 }
-await setLanguage(query.get('lang') === 'zh-CN' ? 'zh-CN' : 'en');
+const SUPPORTED_LANGS = ['ko', 'en', 'zh-CN'];
+await setLanguage(SUPPORTED_LANGS.includes(query.get('lang')) ? query.get('lang') : 'ko');
 $('locale').addEventListener('click', async () => {
-  const next = lang === 'en' ? 'zh-CN' : 'en';
+  const next = SUPPORTED_LANGS[(SUPPORTED_LANGS.indexOf(lang) + 1) % SUPPORTED_LANGS.length];
   await setLanguage(next);
   query.set('lang', next);
   history.replaceState(null, '', `?${query}`);

@@ -1,6 +1,8 @@
 /* Space Courier — 1960s space-age poster: five inks, condensed type, hard offset shadows.
    Every colour, size, space and face comes from tokens.css (generated from design/palette.json). */
 * { box-sizing: border-box; }
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--c-ink); }
 body { font-family: var(--font-family); font-weight: var(--weight-bold); color: var(--c-ink); font-size: var(--type-body); -webkit-user-select: none; user-select: none; touch-action: manipulation; }
 [hidden] { display: none !important; }

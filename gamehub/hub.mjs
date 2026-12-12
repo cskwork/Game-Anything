@@ -26,8 +26,8 @@ let genreKey = null;
 
 // ---------- small helpers ----------
 
-const titleOf = (game) => game.titles?.[lang] ?? game.titles?.[game.defaultLocale] ?? game.id;
-const localText = (value) => (typeof value === 'string' ? value : value?.[lang]) || '';
+const titleOf = (game) => game.titles?.[lang] ?? game.titles?.en ?? game.titles?.[game.defaultLocale] ?? game.id;
+const localText = (value) => (typeof value === 'string' ? value : value?.[lang] ?? value?.en) || '';
 
 /** Allow same-origin relative URLs and absolute http(s) URLs only. */
 function safeUrl(value, { external = false } = {}) {
@@ -162,7 +162,7 @@ document.addEventListener('keydown', (event) => {
 // ---------- cover art ----------
 
 function artwork(game, title, featured) {
-  const covers = game.covers?.[lang] ?? game.covers?.[game.defaultLocale];
+  const covers = game.covers?.[lang] ?? game.covers?.en ?? game.covers?.[game.defaultLocale];
   const wide = covers?.wide ?? (game.cover ? { url: game.cover, titled: false } : null);
   const portrait = covers?.portrait;
   const media = element('div', null, 'game-media');

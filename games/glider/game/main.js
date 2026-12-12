@@ -351,15 +351,18 @@ ui.next.addEventListener('click', () => {
   started = liveInput();
   ui.brief.hidden = true;
 });
+const LOCALES = ['ko', 'en', 'zh-CN'];
+const LOCALE_LABELS = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+const nextLocale = () => LOCALES[(LOCALES.indexOf(L.lang) + 1) % LOCALES.length];
 ui.lang.addEventListener('click', async () => {
-  await L.set(L.lang === 'en' ? 'zh-CN' : 'en');
+  await L.set(nextLocale());
   relabel();
 });
 ui.mute.addEventListener('click', () => { audio.toggle(); relabel(); });
 function relabel() {
   // Each language names itself on the switch, so the label is not part of either table.
-  const other = L.lang === 'en' ? 'zh-CN' : 'en';
-  ui.lang.textContent = other === 'en' ? 'English' : '中文';
+  const other = nextLocale();
+  ui.lang.textContent = LOCALE_LABELS[other];
   ui.lang.setAttribute('data-ga-locale-switch', other);
   ui.lang.lang = other;
   ui.mute.textContent = t(audio.muted ? 'sound.off' : 'sound.on');

@@ -12,6 +12,8 @@
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html, body { margin: 0; height: 100dvh; min-height: 100dvh; overflow: hidden; background: var(--c-night); }
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }
 /* The painted room is a static layer; the canvas above it only draws what moves. */
 #world { position: fixed; inset: 0; background: var(--c-night); }
 #world::before { content: ""; position: fixed; inset: 0; background: url(assets/art/bg-wide.webp) center / cover no-repeat; will-change: transform; }

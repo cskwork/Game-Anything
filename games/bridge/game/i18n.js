@@ -1,7 +1,10 @@
 // Locale boot and live switch. Rules only emit stable keys; every visible string comes from here.
 (() => {
+  const LOCALES = ['ko', 'en', 'zh-CN'];
+  const LABELS = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
   const params = new URLSearchParams(location.search);
-  const pick = (lang) => (lang === 'zh-CN' ? 'zh-CN' : 'en');
+  const pick = (lang) => (LOCALES.includes(lang) ? lang : 'ko');
+  const nextOf = (lang) => LOCALES[(LOCALES.indexOf(lang) + 1) % LOCALES.length];
   let lang = pick(params.get('lang'));
   let requested = lang;
   let latestRequest = 0;
@@ -20,11 +23,18 @@
     document.documentElement.lang = lang;
     for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
     for (const el of document.querySelectorAll('[data-i18n-label]')) el.setAttribute('aria-label', t(el.dataset.i18nLabel));
+    const sw = document.querySelector('[data-ga-locale-switch]');
+    if (sw) {
+      const next = nextOf(lang);
+      sw.textContent = LABELS[next];
+      sw.setAttribute('data-ga-locale-switch', next);
+      sw.setAttribute('lang', next);
+    }
     document.title = t('doc.title');
   }
   window.GALocale = {
     get lang() { return lang; },
-    toggle() { return this.set(requested === 'zh-CN' ? 'en' : 'zh-CN'); },
+    toggle() { return this.set(nextOf(requested)); },
     async set(code) {
       const next = pick(code);
       requested = next;

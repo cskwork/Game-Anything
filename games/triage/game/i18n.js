@@ -1,6 +1,6 @@
 // Locale boot: both tables load up front so the language can switch live without resetting the shift.
 (() => {
-  const LOCALES = ['zh-CN', 'en'];
+  const LOCALES = ['ko', 'en', 'zh-CN'];
   const requested = new URLSearchParams(location.search).get('lang');
   const base = document.currentScript.src;
   const load = (lang) => fetch(new URL(`i18n/${lang}.json`, base)).then((r) => {
@@ -10,7 +10,7 @@
   window.GAI18n = Promise.all(LOCALES.map(load)).then((tables) => {
     const byLang = Object.fromEntries(LOCALES.map((l, i) => [l, tables[i]]));
     const I = {
-      lang: LOCALES.includes(requested) ? requested : 'zh-CN',
+      lang: LOCALES.includes(requested) ? requested : 'ko',
       t(key, vars = {}) {
         const table = byLang[I.lang];
         if (!Object.hasOwn(table, key)) throw new Error(`Missing ${I.lang} translation: ${key}`);

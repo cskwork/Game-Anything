@@ -1,11 +1,12 @@
-// Locale tables for zh-CN and en. Rules emit stable keys only; the view switches language in place.
+// Locale tables for ko, en, and zh-CN. Rules emit stable keys only; the view switches language in place.
 (() => {
+  const LOCALES = ['ko', 'en', 'zh-CN'];
   const base = document.currentScript.src;
   const requested = new URLSearchParams(location.search).get('lang');
   const tables = {};
 
   function load(lang) {
-    lang = lang === 'zh-CN' ? 'zh-CN' : 'en';
+    lang = LOCALES.includes(lang) ? lang : 'ko';
     const ready = tables[lang] || fetch(new URL(`i18n/${lang}.json`, base)).then((response) => {
       if (!response.ok) throw new Error(`Cannot load locale ${lang}: HTTP ${response.status}`);
       return response.json();

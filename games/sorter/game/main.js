@@ -1071,8 +1071,14 @@
       if (S.worst && S.worst !== S.best && S.worst.card !== S.best?.card) lines.push(t('result.worst', { card: t(`card.${S.worst.card}.name`), n: S.worst.n, cost: S.worst.cost }));
       $('result-lines').replaceChildren(...lines.map((text) => { const li = document.createElement('li'); li.textContent = text; return li; }));
     }
+    const LOCALES = ['ko', 'en', 'zh-CN'];
+    const ENDONYMS = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+    const next = LOCALES[(LOCALES.indexOf(t.lang) + 1) % LOCALES.length];
     const lang = $('lang');
-    lang.href = `?${new URLSearchParams({ ...Object.fromEntries(params), lang: t.lang === 'zh-CN' ? 'en' : 'zh-CN' })}`;
+    lang.href = `?${new URLSearchParams({ ...Object.fromEntries(params), lang: next })}`;
+    lang.dataset.gaLocaleSwitch = next;
+    lang.lang = next;
+    lang.textContent = ENDONYMS[next];
     updateMeter(true);
   }
   let meterShown = null;
@@ -1188,7 +1194,9 @@
   });
   $('lang').addEventListener('click', async (e) => {
     e.preventDefault();
-    t = await window.GAI18nLoad(t.lang === 'zh-CN' ? 'en' : 'zh-CN');
+    const LOCALES = ['ko', 'en', 'zh-CN'];
+    const next = LOCALES[(LOCALES.indexOf(t.lang) + 1) % LOCALES.length];
+    t = await window.GAI18nLoad(next);
     const q = new URLSearchParams(location.search); q.set('lang', t.lang);
     history.replaceState(null, '', `?${q}`);
     renderUI();

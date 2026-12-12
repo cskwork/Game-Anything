@@ -8,10 +8,11 @@
   "minutes": 8,
   "i18n": {
     "locales": [
-      "zh-CN",
-      "en"
+      "ko",
+      "en",
+      "zh-CN"
     ],
-    "default": "en",
+    "default": "ko",
     "dir": "game/i18n",
     "viewports": {
       "phone": {

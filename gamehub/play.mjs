@@ -31,9 +31,10 @@ try {
   const locale = locales.includes(requested) ? requested : defaultLocale;
   const names = new Intl.DisplayNames([locale], { type: 'language' });
   for (const alternate of locales.filter((value) => value !== locale)) {
-    const link = element('a', names.of(alternate), 'language');
+    const label = t.locales?.[alternate] ?? names.of(alternate);
+    const link = element('a', label, 'language');
     link.href = localized(location.href, alternate);
-    link.hreflang = alternate;
+    link.hreflang = link.lang = alternate;
     links.append(link);
   }
   const title = titles[locale];

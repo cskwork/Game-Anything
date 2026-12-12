@@ -1,5 +1,7 @@
 /* Auntie Chen's Pills layout. Paint comes from the style kit; this file only places things and sizes type with tokens. */
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ga-sky); }
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }
 body { min-height: 100dvh; font-size: var(--ga-type-readable); }
 h1, h2, p { margin: 0; }
 #ward { position: fixed; inset: 0; }

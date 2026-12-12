@@ -12,7 +12,10 @@
   },
   "art": {
     "line": "code",
-    "staging": { "grounding": "not-applicable", "reason": "The sorting board uses abstract circuit markers that hover over the diagram." }
+    "staging": {
+      "grounding": "not-applicable",
+      "reason": "The sorting board uses abstract circuit markers that hover over the diagram."
+    }
   },
   "anim": {
     "cases": [
@@ -32,13 +35,16 @@
   },
   "i18n": {
     "locales": [
-      "zh-CN",
-      "en"
+      "ko",
+      "en",
+      "zh-CN"
     ],
-    "default": "en",
+    "default": "ko",
     "dir": "game/i18n"
   },
-  "baselines": { "informed": "agents/informed.mjs" },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
   "env": {
     "version": 1,
     "observationSpace": {

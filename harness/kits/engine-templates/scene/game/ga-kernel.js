@@ -184,10 +184,12 @@
     function render() {
       const entries = store.read();
       renderedLanguage = document.documentElement.lang;
-      const lang = /^zh/i.test(renderedLanguage) ? 'zh-CN' : 'en';
-      const [heading, won, lost, draw] = lang === 'zh-CN'
-        ? ['最近五局', '胜利', '失败', '平局']
-        : ['Last five games', 'Win', 'Loss', 'Draw'];
+      const lang = /^ko/i.test(renderedLanguage) ? 'ko' : /^zh/i.test(renderedLanguage) ? 'zh-CN' : 'en';
+      const [heading, won, lost, draw] = lang === 'ko'
+        ? ['최근 5판', '승리', '패배', '무승부']
+        : lang === 'zh-CN'
+          ? ['最近五局', '胜利', '失败', '平局']
+          : ['Last five games', 'Win', 'Loss', 'Draw'];
       const outcomes = { won, lost, draw };
       const date = new Intl.DateTimeFormat(lang, { dateStyle: 'short', timeStyle: 'short' });
       label.textContent = heading;
@@ -445,11 +447,14 @@
       zh: { title: '准备开始', goal: '跟随游戏提示完成目标。',
         first: '按回车键或空格键开始。', second: '按 Esc 暂停或继续。',
         start: '开始', pause: '暂停', heading: '已暂停', resume: '继续', reset: '重来', endReset: '返回开始' },
+      ko: { title: '플레이 준비', goal: '게임 안내에 따라 목표를 달성하세요.',
+        first: 'Enter 또는 Space 키로 시작합니다.', second: 'Esc 키로 일시정지하거나 재개합니다.',
+        start: '시작', pause: '일시정지', heading: '일시정지', resume: '계속하기', reset: '다시 시작', endReset: '처음으로' },
     };
     const sourceTitle = [...document.querySelectorAll('[data-ga-copy="title"]')].find((el) => !ready.contains(el));
     const sourceGoal = [...document.querySelectorAll('[data-ga-goal], #goal, #brief')].find((el) => !ready.contains(el));
     function translate() {
-      const copy = /^zh/i.test(root.lang) ? strings.zh : strings.en;
+      const copy = /^ko/i.test(root.lang) ? strings.ko : /^zh/i.test(root.lang) ? strings.zh : strings.en;
       title.textContent = sourceTitle?.textContent.trim() || document.title || copy.title;
       goal.textContent = sourceGoal?.textContent.trim() || copy.goal;
       rules.textContent = `${copy.first} ${copy.second}`;

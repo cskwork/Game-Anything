@@ -1,8 +1,10 @@
 :root {
   --paper: #fff4e0; --paper-2: #f6e4c4; --ink: #3a3138; --ink-soft: #6b5d62; --teal: #1f6f6a; --red: #b8432c;
   --go: #23794a; --go-dark: #154d2e; --mustard: #e9b53b; --sky: #f4dcbc;
-  --chunk: 0 4px 0 #3a3138; --font: "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --chunk: 0 4px 0 #3a3138; --font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Outfit", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
 }
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }
 html, body { margin: 0; min-height: 100dvh; overflow: hidden; background: var(--sky); font-family: var(--font); color: var(--ink); }
 #app { min-height: 100dvh; }
 #stage { position: fixed; inset: 0; }

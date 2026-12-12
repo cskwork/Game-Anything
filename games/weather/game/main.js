@@ -1098,8 +1098,14 @@
     $('trust-warn').textContent = m.dataset.gaLevel === 'ok' ? '' : trust <= 3 ? `⚠ ${t(L.tall && L.W <= 350 ? 'hud.trustLow' : 'hud.trustWarn')}` : `⚠ ${t('hud.targetWarn')}`;
     $('sound').textContent = L.tall ? (A.muted ? '🔇' : '🔊') : t(A.muted ? 'sound.off' : 'sound.on');
     $('sound').setAttribute('aria-label', t(A.muted ? 'sound.off' : 'sound.on'));
-    const langEl = $('lang'); langEl.textContent = t('lang');
-    const u = new URL(location.href); u.searchParams.set('lang', LANG === 'zh-CN' ? 'en' : 'zh-CN'); langEl.href = u.toString();
+    const NEXT_LOCALE = { ko: 'en', en: 'zh-CN', 'zh-CN': 'ko' };
+    const LOCALE_LABEL = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+    const nextLang = NEXT_LOCALE[LANG] || 'en';
+    const langEl = $('lang');
+    langEl.textContent = LOCALE_LABEL[nextLang];
+    langEl.dataset.gaLocaleSwitch = nextLang;
+    langEl.lang = nextLang;
+    const u = new URL(location.href); u.searchParams.set('lang', nextLang); langEl.href = u.toString();
     // ending card
     const end = $('ending');
     if (st === 'playing' || V.seq?.kind === 'reveal') { end.hidden = true; return; }

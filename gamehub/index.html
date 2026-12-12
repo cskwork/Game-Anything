@@ -1,42 +1,46 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Games that run on real rules. Play in your browser, or hand the same game to an AI agent.">
+  <meta name="description" content="법정부터 궤도까지, 모든 게임이 실제 규칙으로 돌아갑니다. 브라우저에서 바로 플레이하거나 같은 게임을 AI 에이전트에게 맡겨 보세요.">
   <meta name="gamehub-catalog-fallback" content="">
-  <title>GameHub</title>
+  <title>GameHub · 진짜 규칙으로 움직이는 게임</title>
   <link rel="stylesheet" href="./hub.css">
   <script type="module" src="./hub.mjs"></script>
 </head>
 <body>
-  <a class="skip-link" href="#games" data-copy="skip">Skip to games</a>
+  <a class="skip-link" href="#games" data-copy="skip">게임 목록으로 바로가기</a>
   <header class="site-header">
     <div class="shell masthead">
       <h1 class="brand"><a id="brand-link" href="./"><span class="seal" aria-hidden="true">G</span><span id="brand-name">GameHub</span></a></h1>
       <nav class="site-nav" aria-label="GameHub">
-        <a href="#games" data-copy="navGames">Games</a>
-        <a href="#ai" id="ai-nav" data-copy="navAi" hidden>For AI players</a>
-        <a href="#submit" data-copy="navSubmit">Submit a game</a>
+        <a href="#games" data-copy="navGames">게임</a>
+        <a href="#ai" id="ai-nav" data-copy="navAi" hidden>AI 플레이어 안내</a>
+        <a href="#submit" data-copy="navSubmit">게임 등록하기</a>
       </nav>
-      <a class="language" id="language" href="?lang=zh-CN" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      <nav class="language-switcher" id="language" aria-label="언어 선택">
+        <a class="language is-active" href="?lang=ko" hreflang="ko" lang="ko" aria-current="true">한국어</a>
+        <a class="language" href="?lang=en" hreflang="en" lang="en">English</a>
+        <a class="language" href="?lang=zh-CN" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+      </nav>
     </div>
     <div class="shell lede">
-      <p class="tagline" data-copy="tagline">Games that run on real rules, from the courtroom to orbit. Play in your browser, or hand the same game to an AI agent.</p>
+      <p class="tagline" data-copy="tagline">법정부터 궤도까지, 모든 게임이 실제 규칙으로 돌아갑니다. 브라우저에서 바로 플레이하거나 같은 게임을 AI 에이전트에게 맡겨 보세요.</p>
       <dl class="site-stats" id="site-stats" hidden></dl>
     </div>
   </header>
 
   <main>
     <section class="shell spotlight" id="spotlight" aria-labelledby="featured-label" hidden>
-      <p class="eyebrow" id="featured-label" data-copy="featured">Featured</p>
+      <p class="eyebrow" id="featured-label" data-copy="featured">추천 게임</p>
       <div id="feature"></div>
     </section>
 
     <section class="shell shelf" id="games" aria-labelledby="gallery-heading" tabindex="-1">
       <div class="shelf-head">
         <div class="shelf-title">
-          <h2 id="gallery-heading" data-copy="gallery">All games</h2>
+          <h2 id="gallery-heading" data-copy="gallery">전체 게임</h2>
           <span id="game-count" class="game-count" role="status"></span>
         </div>
         <div class="shelf-tools" id="shelf-tools" hidden>
@@ -44,7 +48,7 @@
           <div class="sorter" id="sorter" role="group"></div>
         </div>
       </div>
-      <p id="status" class="status" data-copy="loading">Loading games…</p>
+      <p id="status" class="status" data-copy="loading">게임을 불러오는 중…</p>
       <div id="catalog" class="catalog" hidden></div>
     </section>
 
@@ -52,8 +56,8 @@
       <div class="shell ai-layout">
         <div class="ai-copy">
           <span class="ai-glyph" aria-hidden="true"></span>
-          <h2 id="ai-heading" data-copy="aiHeading">Built for AI players too</h2>
-          <p data-copy="aiIntro">Every game opens to AI agents with the same rules, seeds and scoring as the version you play.</p>
+          <h2 id="ai-heading" data-copy="aiHeading">AI 플레이어도 함께 뜁니다</h2>
+          <p data-copy="aiIntro">모든 게임은 사람이 플레이하는 것과 똑같은 규칙, 시드, 점수로 AI 에이전트에게 열려 있습니다. AI 환경 문서를 읽고 실행 가이드를 따라 해 보세요.</p>
         </div>
         <ul class="ai-list" id="ai-list"></ul>
       </div>
@@ -61,18 +65,18 @@
 
     <section class="shell submission" id="submit" aria-labelledby="submit-heading">
       <div class="submit-main">
-        <h2 id="submit-heading" data-copy="submit">Put your game on GameHub</h2>
-        <p data-copy="submitIntro">Open a pull request in the project repository.</p>
+        <h2 id="submit-heading" data-copy="submit">내 게임을 GameHub에 올리기</h2>
+        <p data-copy="submitIntro">저장소에 PR을 열어 게임 폴더를 추가하거나 본인 저장소의 릴리스를 연결하세요.</p>
         <ol class="steps" id="steps"></ol>
         <div class="submit-actions">
           <a class="button primary" id="guide-link" href="https://github.com/HKUDS/Game-Anything/blob/main/CONTRIBUTING.md"
-             target="_blank" rel="noopener noreferrer" data-copy="guide">Read the submission guide</a>
+             target="_blank" rel="noopener noreferrer" data-copy="guide">등록 가이드 읽기</a>
           <a class="button quiet" id="repo-link" href="https://github.com/HKUDS/Game-Anything"
-             target="_blank" rel="noopener noreferrer" data-copy="repo">View the project repository</a>
+             target="_blank" rel="noopener noreferrer" data-copy="repo">프로젝트 저장소 보기</a>
         </div>
       </div>
       <div class="checks">
-        <h3 data-copy="review">What gets a game listed</h3>
+        <h3 data-copy="review">게임 등재 기준</h3>
         <ul id="submission-checks"></ul>
       </div>
     </section>
@@ -80,7 +84,7 @@
 
   <footer class="site-footer">
     <div class="shell footer-row">
-      <p data-copy="footer">GameHub is the game shelf of Game-Anything.</p>
+      <p data-copy="footer">GameHub는 Game-Anything의 공식 게임 진열대입니다.</p>
       <p id="catalog-updated"></p>
     </div>
   </footer>

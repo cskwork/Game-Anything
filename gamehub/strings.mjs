@@ -1,4 +1,85 @@
 const copy = {
+  ko: {
+    docTitle: 'GameHub · 진짜 규칙으로 움직이는 게임',
+    tagline: '법정부터 궤도까지, 모든 게임이 실제 규칙으로 돌아갑니다. 브라우저에서 바로 플레이하거나 같은 게임을 AI 에이전트에게 맡겨 보세요.',
+    skip: '게임 목록으로 바로가기',
+    navGames: '게임',
+    navAi: 'AI 플레이어 안내',
+    navSubmit: '게임 등록하기',
+    siteStats: 'GameHub 현황',
+    statGames: () => '개 게임',
+    statMakers: () => '명 제작자',
+    statPlays: '회 플레이',
+    statRuns: '회 AI 환경 다운로드',
+    statDownloads: '회 다운로드',
+    loading: '게임을 불러오는 중…',
+    loadError: '게임 목록을 불러오지 못했습니다. 새로고침해 다시 시도해 주세요.',
+    empty: '아직 등록된 게임이 없습니다. 첫 번째 게임을 올려 보세요.',
+    featured: '추천 게임',
+    gallery: '전체 게임',
+    count: (total) => `총 ${total}개`,
+    filtered: (shown, total) => `${total}개 중 ${shown}개`,
+    sortLabel: '정렬',
+    sorts: { picks: '추천순', plays: '인기순', updated: '최신순', title: '가나다순' },
+    filterLabel: '장르',
+    allGenres: '전체',
+    community: '커뮤니티',
+    by: '제작',
+    and: ', ',
+    more: (n) => ` 외 ${n}명`,
+    updated: (date) => `${date} 업데이트`,
+    plays: (n) => `${n}회 플레이`,
+    runs: (n) => `${n}회 AI 환경 다운로드`,
+    downloads: (n) => `${n}회 다운로드`,
+    play: '플레이',
+    open: (title) => `${title} 플레이`,
+    playUnavailable: '아직 플레이할 수 없음',
+    downloadZip: '데스크톱 ZIP',
+    downloadHtml: '단일 HTML 파일',
+    downloadLabel: (format, title) => `${title} 다운로드 · ${format}`,
+    unzip: 'ZIP 압축을 모두 푼 뒤 데스크톱 브라우저에서 index.html을 열어 주세요.',
+    openHtml: (devices) => `브라우저에서 파일을 열어 바로 실행합니다. 테스트 기기: ${devices}.`,
+    downloadDevices: { desktop: '데스크톱', phone: '스마트폰', tablet: '태블릿' },
+    noDownload: '다운로드 파일이 없습니다.',
+    browserOnly: '브라우저에서 바로 플레이할 수 있으며 다운로드 파일은 없습니다.',
+    local: '로컬 미리보기',
+    preview: '미리보기',
+    stopPreview: '정지',
+    stopPreviewLabel: '미리보기 정지',
+    previewError: '미리보기를 불러올 수 없습니다',
+    agentLink: 'AI 플레이어 안내',
+    aiHeading: 'AI 플레이어도 함께 뜁니다',
+    aiIntro: '모든 게임은 사람이 플레이하는 것과 똑같은 규칙, 시드, 점수로 AI 에이전트에게 열려 있습니다. AI 환경 문서를 읽고 실행 가이드를 따라 해 보세요.',
+    environment: 'AI 환경 문서',
+    run: '실행 가이드',
+    submit: '내 게임을 GameHub에 올리기',
+    submitIntro: '저장소에 PR을 열어 게임 폴더를 추가하거나 본인 저장소의 릴리스를 연결하세요. 병합되면 별도 배포 없이 이 페이지에 자동으로 표시됩니다.',
+    steps: [
+      ['PR 열기', '게임 폴더를 추가하거나 레지스트리에 한 줄을 등록하세요.'],
+      ['플레이 검수 및 병합', '모든 게임은 등재 기준에 맞춰 직접 플레이해 확인합니다.'],
+      ['자동 게시', 'main 브랜치에서 카탈로그가 다시 빌드되어 바로 반영됩니다.'],
+    ],
+    guide: '등록 가이드 읽기',
+    repo: '프로젝트 저장소 보기',
+    review: '게임 등재 기준',
+    checks: [
+      '설치 없이 브라우저에서 바로 열리고 플레이할 수 있음',
+      '처음 온 플레이어도 1분 안에 무엇을 해야 할지 이해함',
+      '게임만의 고유한 시각적 정체성이 있음',
+      '불합리하지 않게 점점 어려워짐',
+      '해당 분야의 실제 규칙이 승패를 결정함',
+      'AI 에이전트가 같은 판을 정확히 재현할 수 있음',
+    ],
+    footer: 'GameHub는 Game-Anything의 공식 게임 진열대입니다.',
+    catalogUpdated: (date) => `카탈로그 업데이트 ${date}`,
+    back: 'GameHub로 돌아가기',
+    gameLanguage: '게임 언어',
+    languageNav: '언어 선택',
+    playerLoading: '게임을 여는 중…',
+    playerError: '게임을 열지 못했습니다.',
+    retry: '다시 시도',
+    locales: { ko: '한국어', en: 'English', 'zh-CN': '简体中文' },
+  },
   en: {
     docTitle: 'GameHub — games that run on real rules',
     tagline: 'Games that run on real rules, from the courtroom to orbit. Play in your browser, or hand the same game to an AI agent.',
@@ -74,10 +155,11 @@ const copy = {
     catalogUpdated: (date) => `Catalog updated ${date}`,
     back: 'Back to GameHub',
     gameLanguage: 'Game language',
+    languageNav: 'Language',
     playerLoading: 'Opening game…',
     playerError: 'This game could not open.',
     retry: 'Retry',
-    locales: { en: 'English', 'zh-CN': '简体中文' },
+    locales: { ko: '한국어', en: 'English', 'zh-CN': '简体中文' },
   },
   'zh-CN': {
     docTitle: 'GameHub · 按真实规则运转的游戏',
@@ -154,14 +236,16 @@ const copy = {
     catalogUpdated: (date) => `目录更新于 ${date}`,
     back: '返回 GameHub',
     gameLanguage: '游戏语言',
+    languageNav: '语言选择',
     playerLoading: '正在打开游戏…',
     playerError: '这款游戏没能打开。',
     retry: '重试',
-    locales: { en: 'English', 'zh-CN': '简体中文' },
+    locales: { ko: '한국어', en: 'English', 'zh-CN': '简体中文' },
   },
 };
 
 export const brand = 'GameHub';
+export const SUPPORTED_LOCALES = ['ko', 'en', 'zh-CN'];
 export const buildDigestPattern = /^sha256:[a-f0-9]{64}$/;
 
 export function matchesDownloadReceipt(receipt, format, game) {
@@ -174,7 +258,8 @@ export function matchesDownloadReceipt(receipt, format, game) {
       && typeof target.locale === 'string' && target.locale.trim());
 }
 
-export const lang = new URLSearchParams(globalThis.location?.search).get('lang') === 'zh-CN' ? 'zh-CN' : 'en';
+const requestedLang = new URLSearchParams(globalThis.location?.search).get('lang');
+export const lang = SUPPORTED_LOCALES.includes(requestedLang) ? requestedLang : 'ko';
 export const t = copy[lang];
 
 export function localized(url, locale = lang) {
@@ -185,11 +270,17 @@ export function localized(url, locale = lang) {
 
 export function setLanguage() {
   document.documentElement.lang = lang;
-  const other = lang === 'en' ? 'zh-CN' : 'en';
-  const link = document.querySelector('#language');
-  link.textContent = t.locales[other];
-  link.lang = link.hreflang = other;
-  link.href = localized(location.href, other);
+  const container = document.querySelector('#language');
+  if (!container) return;
+  container.setAttribute('aria-label', t.languageNav);
+  const links = SUPPORTED_LOCALES.map((code) => {
+    const link = element('a', t.locales[code], code === lang ? 'language is-active' : 'language');
+    link.lang = link.hreflang = code;
+    link.href = localized(location.href, code);
+    if (code === lang) link.setAttribute('aria-current', 'true');
+    return link;
+  });
+  container.replaceChildren(...links);
 }
 
 export function element(tag, text, className) {

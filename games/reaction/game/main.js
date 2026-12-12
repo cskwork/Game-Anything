@@ -1016,13 +1016,17 @@
   const mute = $('mute');
   const syncMute = () => { mute.textContent = SFX.muted ? t('sound.off') : t('sound.on'); mute.setAttribute('aria-pressed', String(!SFX.muted)); };
   mute.addEventListener('click', () => { SFX.toggle(); syncMute(); }); syncMute();
+  const LOCALES = ['ko', 'en', 'zh-CN'];
+  const ENDONYMS = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+  const nextLang = LOCALES[(LOCALES.indexOf(lang) + 1) % LOCALES.length];
   const langBtn = $('lang');
-  // The switch names the other language in that language (an endonym), so it is not a translated string.
-  langBtn.textContent = lang === 'zh-CN' ? 'EN' : '中文';
-  langBtn.lang = lang === 'zh-CN' ? 'en' : 'zh-CN';
+  // The switch names the next language in that language (an endonym), so it is not a translated string.
+  langBtn.textContent = ENDONYMS[nextLang];
+  langBtn.lang = nextLang;
+  langBtn.dataset.gaLocaleSwitch = nextLang;
   langBtn.addEventListener('click', () => {
     try { sessionStorage.setItem('bg-resume', JSON.stringify(K.api.snapshot())); } catch { /* storage blocked */ }
-    const q = new URLSearchParams(location.search); q.set('lang', lang === 'zh-CN' ? 'en' : 'zh-CN'); q.set('seed', String(K.S.seed));
+    const q = new URLSearchParams(location.search); q.set('lang', nextLang); q.set('seed', String(K.S.seed));
     location.search = q.toString();
   });
 

@@ -700,7 +700,11 @@
     const idle = legal.find((a) => a.idle);
     wait.hidden = !idle;
     if (idle) wait.dataset.gaAction = idle.id;
-    $('lang').textContent = I.lang === 'en' ? '中文' : 'EN';   // each language names itself
+    const langBtn = $('lang');
+    const nextLang = I.next();
+    langBtn.textContent = I.nextLabel();
+    langBtn.setAttribute('data-ga-locale-switch', nextLang);
+    langBtn.setAttribute('lang', nextLang);
     $('title').textContent = t('title'); $('subtitle').textContent = t('subtitle');
     document.title = t('title');
   }
@@ -728,7 +732,7 @@
     const id = e.target.closest('[data-ga-action]')?.getAttribute('data-ga-action');
     if (id) api.step(id);
   });
-  $('lang').addEventListener('click', (e) => { e.stopPropagation(); I.set(I.lang === 'en' ? 'zh-CN' : 'en'); layout(); });
+  $('lang').addEventListener('click', (e) => { e.stopPropagation(); I.set(I.next()); layout(); });
 
   function frame(T) {
     if (pending && T >= pending.at) { say = { key: `say.${pending.order}.hello`, at: T }; think = { key: `think.${pending.order}`, at: T }; pending = null; layout(); }

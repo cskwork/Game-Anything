@@ -6,8 +6,18 @@
   "minutes": 3,
   "entry": "game/index.html",
   "version": "0.1.0",
-  "i18n": { "locales": ["zh-CN", "en"], "default": "en", "dir": "game/i18n" },
-  "baselines": { "informed": "agents/informed.mjs" },
+  "i18n": {
+    "locales": [
+      "ko",
+      "en",
+      "zh-CN"
+    ],
+    "default": "ko",
+    "dir": "game/i18n"
+  },
+  "baselines": {
+    "informed": "agents/informed.mjs"
+  },
   "env": {
     "version": 1,
     "observationSpace": {

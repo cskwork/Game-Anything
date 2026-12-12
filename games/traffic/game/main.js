@@ -175,9 +175,13 @@ function renderHud() {
   renderCoach(s, ok);
   $('#runLabel').textContent = s.status === 'playing' ? t('run', { time: clock(s.period + 1) }) : t('run.short');
   $('#mute').textContent = t(sfx.muted ? 'sound.off' : 'sound.on');
-  const other = t.lang === 'zh-CN' ? 'en' : 'zh-CN';
+  const LOCALES = ['ko', 'en', 'zh-CN'];
+  const ENDONYMS = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+  const other = LOCALES[(LOCALES.indexOf(t.lang) + 1) % LOCALES.length];
   const langLink = $('#lang');
-  langLink.textContent = other === 'zh-CN' ? '中文' : 'EN';
+  langLink.textContent = ENDONYMS[other];
+  langLink.dataset.gaLocaleSwitch = other;
+  langLink.lang = other;
   langLink.href = `?${new URLSearchParams({ ...Object.fromEntries(query), lang: other })}`;
   const legalById = new Map(K.api.legalActions().map((a) => [a.id, a]));
   for (const [id, b] of buttons) {
@@ -397,7 +401,8 @@ $('#again').addEventListener('click', () => { K.api.reset(seed); });
 $('#mute').addEventListener('click', () => { sfx.unlock(); sfx.toggle(); dirty = true; });
 $('#lang').addEventListener('click', async (event) => {
   event.preventDefault();
-  const next = t.lang === 'zh-CN' ? 'en' : 'zh-CN';
+  const LOCALES = ['ko', 'en', 'zh-CN'];
+  const next = LOCALES[(LOCALES.indexOf(t.lang) + 1) % LOCALES.length];
   t = await window.GALocale.load(next);
   city?.setT(t);
   const q = new URLSearchParams(location.search);

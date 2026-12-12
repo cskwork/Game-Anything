@@ -1,7 +1,9 @@
 // Browser locale boot for a standalone package. Rules only emit stable message keys.
 (() => {
   const requested = new URLSearchParams(location.search).get('lang');
-  const lang = (requested ?? document.documentElement.getAttribute('lang')) === 'zh-CN' ? 'zh-CN' : 'en';
+  const supported = ['ko', 'en', 'zh-CN'];
+  const fallback = document.documentElement.getAttribute('lang');
+  const lang = supported.includes(requested) ? requested : (supported.includes(fallback) ? fallback : 'ko');
   document.documentElement.lang = lang;
 
   window.GAI18n = fetch(new URL(`i18n/${lang}.json`, document.currentScript.src))

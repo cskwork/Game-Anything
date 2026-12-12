@@ -755,7 +755,7 @@
   let tripNote = null;           // {amps, max, tick, heater}
   let freshBlows = [];           // lines that blew in the half hour that just ran
   const low = (s) => (I.lang === 'en' ? s.toLowerCase() : s);
-  const GAP = () => (I.lang === 'en' ? ' ' : '');   // sentences: spaced in English, run on in Chinese
+  const GAP = () => (I.lang === 'zh-CN' ? '' : ' ');   // sentences: spaced in Korean/English, run on in Chinese
   // Each term: {at: element id it is drawn under, label, amps, isNew}
   function lineTerms(st, line, tick, heater = {}) {
     const terms = [];
@@ -1042,7 +1042,11 @@
     town.textContent = t('hud.main', { amps: fmt(st.totalAmps), max: st.main });
     town.classList.toggle('over', st.totalAmps > st.main * 0.85);
     document.getElementById('mood').classList.toggle('low', mood <= st.patienceMax * 0.35);
-    document.getElementById('lang').textContent = I.otherName();
+    const langBtn = document.getElementById('lang');
+    const nextLang = I.other();
+    langBtn.textContent = I.otherName();
+    langBtn.setAttribute('data-ga-locale-switch', nextLang);
+    langBtn.setAttribute('lang', nextLang);
     // the title block yields room once play is under way on small screens
     document.getElementById('brand').hidden = st.tick > 0 && cam.W < 700;
     coach.textContent = coachText();
@@ -1254,7 +1258,7 @@
     const target = e.target.closest('[data-ga-action]');
     if (target) { act(target.getAttribute('data-ga-action')); return; }
   });
-  document.getElementById('lang').addEventListener('click', () => { I.set(I.lang === 'en' ? 'zh-CN' : 'en'); layout(); });
+  document.getElementById('lang').addEventListener('click', () => { I.set(I.other()); layout(); });
   document.getElementById('again').addEventListener('click', () => restart(S().seed));
   document.getElementById('newNight').addEventListener('click', () => restart((S().seed % 100000) + 1));
   function restart(seed) {

@@ -21,3 +21,11 @@ h1 { font-size: var(--ga-type-fluid-display); }
 .keys { margin-top: var(--ga-space-xs); }
 @media (pointer: coarse) { .keys { display: none; } }
 @media (prefers-reduced-motion: reduce) { .acknowledged { transform: none; } }
+
+/* Korean typography */
+:root[lang='ko'] {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+:root[lang='ko'] :is(em, i) { font-style: normal; font-weight: 600; }

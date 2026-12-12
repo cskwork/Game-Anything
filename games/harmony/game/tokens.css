@@ -11,10 +11,10 @@
   --c-coral: #ff7a45;
   --c-violet: #6b3fa0;
   --c-green: #3f8f5a;
-  --font-ui: "Anton", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
-  --font-mark: "Anton", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+  --font-ui: "Anton", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "PingFang SC", "Noto Sans CJK SC", system-ui, sans-serif;
+  --font-mark: "Anton", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "PingFang SC", "Noto Sans CJK SC", sans-serif;
   --font-print: "Anton", sans-serif;
-  --font-print-cjk: "Anton", "PingFang SC", sans-serif;
+  --font-print-cjk: "Anton", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "PingFang SC", sans-serif;
   --weight-regular: 400;
   --type-root: 16px;
   --type-micro: 11px;

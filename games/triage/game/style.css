@@ -4,7 +4,7 @@
   --ink: var(--ga-ink); --dark: var(--ga-night); --violet: var(--ga-mid); --mauve: var(--ga-mid); --plum: var(--ga-accent);
   --gold: var(--ga-sky); --amber: var(--ga-surface); --ivory: var(--ga-on-accent); --jade: var(--ga-success); --red: var(--ga-danger);
   --b1: var(--ga-danger); --b2: var(--ga-sky); --b3: var(--ga-surface); --b4: var(--ga-success); --b5: var(--ga-ground);
-  --ui: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --ui: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
   --display: var(--ga-font);
   --shadow: var(--ga-shadow);
   --triage-type-bay-narrow: 10px;
@@ -13,6 +13,7 @@
   --triage-type-burst: 6.72px;
   background: var(--ink);
 }
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: var(--ink); color: var(--ivory); }
 body { font: 700 var(--ga-type-readable)/1.3 var(--ui); -webkit-tap-highlight-color: transparent; }
 button { font: inherit; color: inherit; }

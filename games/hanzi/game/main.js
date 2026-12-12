@@ -10,16 +10,20 @@
   const A = window.GAAudio;
 
   // ---------- language ----------
+  const LOCALES = ['ko', 'en', 'zh-CN'];
+  const NEXT_LOCALE = { ko: 'en', en: 'zh-CN', 'zh-CN': 'ko' };
+  const LOCALE_LABEL = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
   const tables = {};
-  await Promise.all(['en', 'zh-CN'].map((l) => fetch(`i18n/${l}.json`).then((r) => r.json()).then((j) => { tables[l] = j; })));
-  let lang = params.get('lang') === 'zh-CN' ? 'zh-CN' : 'en';
+  await Promise.all(LOCALES.map((l) => fetch(`i18n/${l}.json`).then((r) => r.json()).then((j) => { tables[l] = j; })));
+  const requested = params.get('lang');
+  let lang = LOCALES.includes(requested) ? requested : 'ko';
   const t = (key, vars = {}) => {
     const s = tables[lang][key];
     if (s === undefined) throw new Error(`Missing ${lang} text: ${key}`);
     return typeof s === 'string' ? s.replace(/\{(\w+)\}/g, (_, k) => String(vars[k] ?? '')) : s;
   };
-  const gloss = (id) => (lang === 'en' ? D.tiles[id].en : D.tiles[id].zh);
-  const charGloss = (c) => (lang === 'en' ? D.chars[c].en : D.chars[c].zh);
+  const gloss = (id) => (lang === 'ko' ? D.tiles[id].ko : lang === 'en' ? D.tiles[id].en : D.tiles[id].zh);
+  const charGloss = (c) => (lang === 'ko' ? D.chars[c].ko : lang === 'en' ? D.chars[c].en : D.chars[c].zh);
 
   // ---------- art ----------
   const ART = 'assets/art/';
@@ -274,9 +278,9 @@
     const want = bubble.querySelector('.want');
     want.hidden = !showWant || !tgt;
     if (tgt) {
-      want.querySelector('.word').textContent = lang === 'en' ? tgt.hint : tgt.word;
+      want.querySelector('.word').textContent = lang === 'ko' ? tgt.hintKo : lang === 'en' ? tgt.hint : tgt.word;
       want.querySelector('.sound').textContent = D.chars[tgt.c].py;
-      want.classList.toggle('zh', lang !== 'en');
+      want.classList.toggle('zh', lang === 'zh-CN');
     }
     bubble.classList.toggle('angry', info.mood === 'angry');
     bubble.classList.toggle('joy', info.mood === 'joy');
@@ -290,8 +294,11 @@
     $('#count').textContent = t('hud.count', { served: S.served, goal: S.goal });
     $('#coins').textContent = t('hud.coins', { coins: S.coins });
     $('#phaseTag').textContent = `${t(`phase.${K.api.phase()}`)} · ${t('hud.next', { n: Math.max(0, S.orders.length - S.at - 1) })}`;
-    $('#langBtn').textContent = tables[lang === 'en' ? 'zh-CN' : 'en'].langName;
-    $('#langBtn').lang = lang === 'en' ? 'zh-CN' : 'en';
+    const nextLang = NEXT_LOCALE[lang] || 'en';
+    const langBtn = $('#langBtn');
+    langBtn.textContent = LOCALE_LABEL[nextLang];
+    langBtn.dataset.gaLocaleSwitch = nextLang;
+    langBtn.lang = nextLang;
     $('#muteBtn').textContent = `${t('mute')} ${A.muted ? '✕' : '♪'}`;
     $('#muteBtn').setAttribute('aria-pressed', String(!A.muted));
   }
@@ -316,7 +323,7 @@
 
   // Glyphs are the subject matter, so they stay visible in every locale; mark them as Chinese for fonts and screen readers.
   function mixed(el, text) {
-    if (lang !== 'en') { el.textContent = text; return; }
+    if (lang === 'zh-CN') { el.textContent = text; return; }
     el.replaceChildren(...String(text).split(/([\u2e80-\u2fff\u3400-\u9fff]+)/).filter(Boolean).map((run) => {
       if (!/[\u2e80-\u2fff\u3400-\u9fff]/.test(run)) return [document.createTextNode(run)];
       // Each quoted glyph run stays short (at most 4 characters per span).
@@ -710,7 +717,7 @@
     }
   });
   $('#langBtn').addEventListener('click', () => {
-    lang = lang === 'en' ? 'zh-CN' : 'en';
+    lang = NEXT_LOCALE[lang] || 'en';
     const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
     document.querySelectorAll('.tiles').forEach((b) => { b.dataset.key = ''; });
     render();

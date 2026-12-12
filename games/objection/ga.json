@@ -164,10 +164,11 @@
   },
   "i18n": {
     "locales": [
-      "zh-CN",
-      "en"
+      "ko",
+      "en",
+      "zh-CN"
     ],
-    "default": "zh-CN",
+    "default": "ko",
     "viewports": {
       "phone": {
         "width": 390,

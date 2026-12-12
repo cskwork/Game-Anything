@@ -85,8 +85,11 @@ addEventListener('keydown', (e) => {
   }
 });
 $('#sound').addEventListener('click', () => { sfx.set(!sfx.on); refreshText(); });
+const LOCALES = ['ko', 'en', 'zh-CN'];
+const ENDONYMS = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+const nextLocale = () => LOCALES[(LOCALES.indexOf(t.lang()) + 1) % LOCALES.length];
 $('#lang').addEventListener('click', () => {
-  t.set(t.lang() === 'en' ? 'zh-CN' : 'en');
+  t.set(nextLocale());
   refreshText();
   resize();
   refreshText();
@@ -216,8 +219,10 @@ function refreshText() {
   $('#chart').dataset.state = info.tir(S) >= S.minTir ? 'ok' : 'low';
   $('#sound').textContent = t(sfx.on ? 'hud.sound.on' : 'hud.sound.off');
   const lang = $('#lang');
-  lang.dataset.gaLocaleSwitch = t.lang() === 'en' ? 'zh-CN' : 'en';
-  lang.textContent = t('hud.lang');
+  const next = nextLocale();
+  lang.dataset.gaLocaleSwitch = next;
+  lang.lang = next;
+  lang.textContent = ENDONYMS[next];
   document.body.classList.toggle('started', S.turn > 0);
   for (const [i, b] of beds.entries()) {
     const p = S.beds[i];

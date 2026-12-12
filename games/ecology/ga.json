@@ -22,10 +22,11 @@
   "version": "0.1.1",
   "i18n": {
     "locales": [
-      "zh-CN",
-      "en"
+      "ko",
+      "en",
+      "zh-CN"
     ],
-    "default": "en",
+    "default": "ko",
     "dir": "game/i18n",
     "viewports": {
       "phone": {
@@ -348,6 +349,7 @@
   },
   "copy": {
     "terms": {
+      "ko": [],
       "en": [],
       "zh-CN": []
     }

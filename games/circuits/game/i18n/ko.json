@@ -1,0 +1,111 @@
+{
+  "title": "마을에 불을 밝혀라",
+  "subtitle": "모든 가게에 불을 켜세요. 퓨즈는 날리지 말고요.",
+  "goal": "자정까지 마을의 불빛을 지키세요.",
+  "lang": "한국어",
+  "hud": {
+    "mood": "마을 기분",
+    "main": "마을 {amps} / {max} A"
+  },
+  "line": {
+    "a": "A선",
+    "b": "B선",
+    "c": "C선",
+    "meter": "{amps} / {fuse} A",
+    "wire": "전선 허용 {max} A",
+    "closed": "{clock} 개통",
+    "blewAt": "끊어짐",
+    "chip": "{amps} A"
+  },
+  "act": {
+    "hang": "병렬 연결",
+    "chain": "직렬 연결",
+    "swap": "큰 퓨즈",
+    "mend": "새 퓨즈",
+    "run": "{clock}까지 진행",
+    "end": "자정까지 진행"
+  },
+  "tut": {
+    "first": "'병렬 연결'을 눌러 보 할머니 댁을 A선에 연결하세요.",
+    "firstDone": "불이 켜졌어요! 120 V ÷ 40 Ω = A선 3 A.",
+    "second": "{name}도 전기가 필요해요. B선에 병렬 연결하세요.",
+    "secondDone": "두 곳 모두 점등! 각 가게의 전류가 더해집니다.",
+    "run": "이제 시계를 돌리세요."
+  },
+  "card": {
+    "wants": "{name} 전력 요청",
+    "ohms": "120 V 기준 {ohms} Ω",
+    "app": "{app} {ohms} Ω ({from}~{to})",
+    "lantern": "등불 {n}개 · 각 {vr} V · 각 {ohms} Ω"
+  },
+  "names": {
+    "house": "보 할머니 댁",
+    "noodle": "국숫집",
+    "karaoke": "노래방",
+    "arcade": "오락실",
+    "bakery": "빵집",
+    "laundry": "세탁소",
+    "teahouse": "찻집",
+    "lantern": "등불 줄"
+  },
+  "apps": {
+    "kettle": "전기주전자",
+    "stove": "화구",
+    "speaker": "스피커",
+    "cabinet": "오락기",
+    "oven": "오븐",
+    "dryer": "건조기",
+    "boiler": "온수기"
+  },
+  "coach": {
+    "start": "모든 가게는 120 V를 씁니다. 저항(Ω)이 작을수록 전류(A)가 커져요.",
+    "placed": "병렬로 연결하면 120 V를 온전히 받습니다.",
+    "chainDim": "직렬로 묶으면 120 V를 나눠 써서 둘 다 어두워져요!",
+    "lanternChain": "등불마다 전압을 나눠 받아 딱 알맞아요.",
+    "lanternHang": "병렬이면 등불마다 120 V가 걸려 과전압이에요!",
+    "swapSafe": "굵은 전선에 큰 퓨즈, 안전합니다.",
+    "swapUnsafe": "전선이 버틸 수 있는 것보다 큰 퓨즈예요.",
+    "mended": "새 퓨즈 교체 완료. 전력이 복구됐습니다.",
+    "blew": "펑! 전류가 퓨즈 용량을 넘겼어요.",
+    "trip": "마을 차단기가 내려갔습니다. 한꺼번에 전류가 너무 많아요!",
+    "burnout": "탁! 등불에 전압이 너무 높게 걸렸어요.",
+    "lineOpen": "C선이 열렸습니다. 기존 퓨즈는 15 A뿐이에요.",
+    "request": "새 손님이 전기를 기다리고 있어요.",
+    "quiet": "이상 없음. 시계를 돌리세요.",
+    "won": "자정입니다! 마을 전체가 버텨냈어요.",
+    "lost": "꺼진 창문이 너무 많아요. 마을이 포기했습니다.",
+    "fire": "전선이 과열됐어요. 화재 발생!"
+  },
+  "trip": {
+    "bang": "펑!",
+    "blew": "{line}에 {amps} A가 흘러 {fuse} A 퓨즈가 끊어졌어요.",
+    "culprit": "결정타: {what} A.",
+    "fresh": "이번 30분 추가 부하: {list} A.",
+    "already": "새 부하 없음: 이미 초과 상태였어요.",
+    "town": "마을 차단기 작동: {sum} = {amps} A (한도 {max} A 초과).",
+    "over": "{line}: {fuse} A 퓨즈에 {amps} A. 시계를 돌리면 끊어집니다.",
+    "term": "{label} {amps}",
+    "heater": "{name} 난방기",
+    "chain": "{names} 직렬",
+    "and": "·",
+    "list": ", "
+  },
+  "bark": {
+    "lit": "불 켜졌다!",
+    "dark": "어이, 깜깜해요!",
+    "dim": "너무 어두워…",
+    "surprise": "난방기 켰다!",
+    "burn": "탁!",
+    "declined": "전기 없나요?"
+  },
+  "res": {
+    "won": "자정 달성!",
+    "lost": "정전",
+    "fire": "전선 화재",
+    "lit": "가게·등불 점등 누적 {n}회(30분 단위)",
+    "blows": "끊어진 퓨즈: {n}",
+    "mood": "남은 기분: {n}",
+    "again": "다시 하기",
+    "next": "새 밤 시작"
+  }
+}

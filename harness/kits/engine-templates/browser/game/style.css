@@ -28,3 +28,11 @@ body { margin: 0; height: 100dvh; overflow: hidden; }
 #ceremony.go { animation: stamp var(--ga-action) var(--ga-ease) both; }
 @keyframes stamp { 0% { transform: translate(-50%,-50%) scale(1.5) rotate(-8deg); opacity: 0; } 30% { transform: translate(-50%,-50%) scale(1); opacity: 1; } 100% { transform: translate(-50%,-50%) scale(1); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { #ceremony.go { animation: none; } }
+
+/* Korean typography */
+:root[lang='ko'] {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+:root[lang='ko'] :is(em, i) { font-style: normal; font-weight: 600; }

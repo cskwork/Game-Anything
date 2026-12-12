@@ -1,6 +1,8 @@
 /* Every colour, face and size comes from tokens.css (generated from design/palette.json). */
 /* Page base: 16px/1.25 (18px from 700px wide), border-box sizing, and [hidden] always hides. */
 :root { font: var(--weight-regular) var(--type-root) / var(--leading-body) var(--font-ui); }
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }
 @media (min-width: 700px) { :root { font-size: var(--type-body); } }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }

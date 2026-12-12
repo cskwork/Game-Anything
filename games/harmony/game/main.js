@@ -6,8 +6,11 @@
   const FAST = params.get('fast') === '1';
   const SEED = Number(params.get('seed')) || 1;
   const tables = {};
+  const LOCALES = ['ko', 'en', 'zh-CN'];
   const loadTable = async (lang) => (tables[lang] ??= await fetch(`i18n/${lang}.json`).then((r) => r.json()));
-  let lang = params.get('lang') === 'zh-CN' ? 'zh-CN' : 'en';
+  const requested = params.get('lang');
+  let lang = LOCALES.includes(requested) ? requested : 'ko';
+  const nextLocale = () => LOCALES[(LOCALES.indexOf(lang) + 1) % LOCALES.length];
   await loadTable(lang);
   const t = (key, vars = {}) => {
     const s = tables[lang][key];
@@ -50,7 +53,7 @@
   const FN_TEXT = { T: INK.paper, PD: INK.dark, D: INK.dark };
   const NAMES = { I: 'I', I6: 'I⁶', ii: 'ii', ii6: 'ii⁶', iii: 'iii', IV: 'IV', V: 'V', V6: 'V⁶', V7: 'V⁷', vi: 'vi', viio6: 'vii°⁶' };
   // Language switch shows the other language in its own script (endonym), as language pickers do.
-  const ENDONYM = { en: 'EN', 'zh-CN': '中文' };
+  const ENDONYM = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
   const ORDER = { T: ['I', 'I6', 'iii', 'vi'], PD: ['ii', 'ii6', 'IV'], D: ['V', 'V6', 'V7', 'viio6'] };
   const LETTERS = { 0: 'C D E F G A B', 7: 'G A B C D E F♯', 5: 'F G A B♭ C D E', 2: 'D E F♯ G A B C♯' };
   const mod7 = (n) => ((n % 7) + 7) % 7;
@@ -366,7 +369,10 @@
     }
     muteBtn.textContent = audio.muted ? '🔇' : '🔊';
     muteBtn.setAttribute('aria-label', audio.muted ? t('hud.unmute') : t('hud.mute'));
-    langBtn.textContent = ENDONYM[lang === 'en' ? 'zh-CN' : 'en'];
+    const next = nextLocale();
+    langBtn.textContent = ENDONYM[next];
+    langBtn.setAttribute('data-ga-locale-switch', next);
+    langBtn.lang = next;
     langBtn.setAttribute('aria-label', t('hud.langLabel'));
     document.title = t('title');
     canvas.setAttribute('aria-label', t('a11y.world'));
@@ -753,7 +759,7 @@
   });
   muteBtn.addEventListener('click', () => { audio.unlock(); audio.setMuted(!audio.muted); renderHud(); });
   langBtn.addEventListener('click', async () => {
-    const next = lang === 'en' ? 'zh-CN' : 'en';
+    const next = nextLocale();
     await loadTable(next);
     lang = next;
     html.lang = lang;

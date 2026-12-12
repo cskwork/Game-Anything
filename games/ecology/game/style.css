@@ -16,7 +16,7 @@
   --fs: clamp(14px, calc(0.6vw + 6.7px), 22px);
   --fs-l: clamp(16px, calc(0.75vw + 8px), 28px);
   --fs-xl: clamp(20px, calc(1.3vw + 6px), 42px);
-  --font: "Fraunces", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --font: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Fraunces", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --weight: 600;
   --space-1: clamp(8px, 1.4vw, 28px);
   --space-2: 8px clamp(10px, 1.6vw, 28px);
@@ -277,3 +277,6 @@ button { font: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }

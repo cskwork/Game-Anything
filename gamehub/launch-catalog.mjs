@@ -12,7 +12,8 @@ import { entryPattern, gameHeaders, listing, localeConfig, statsOrigin } from '.
 import copy from './launch-copy.mjs';
 import { buildDigestPattern, matchesDownloadReceipt } from './strings.mjs';
 
-const locales = ['en', 'zh-CN'];
+const defaultLocales = ['ko', 'en', 'zh-CN'];
+const localesFor = (languages) => (languages?.locales?.length ? [...new Set(languages.locales)] : defaultLocales);
 const firstText = (...values) => values.find((value) => typeof value === 'string' && value.trim())?.trim();
 const digest = (value) => `'sha256-${createHash('sha256').update(value).digest('base64')}'`;
 const date = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value) ? value : null;
@@ -104,21 +105,41 @@ function credits(manifest, registration, repo) {
 
 function gameGenre(manifest, languages) {
   const genre = manifest.genre;
+  const fallback = Object.hasOwn(copy, manifest.id) ? copy[manifest.id]?.genre : null;
   if (typeof genre === 'string') {
     const locale = languages.locales.includes('en') ? 'en' : languages.defaultLocale;
-    return firstText(genre) ? { [locale]: genre.trim() } : null;
+    const base = firstText(genre) ? { [locale]: genre.trim() } : null;
+    if (!base) return null;
+    if (fallback && typeof fallback === 'object') {
+      for (const [k, v] of Object.entries(fallback)) {
+        const text = firstText(v);
+        if (text && !base[k]) base[k] = text;
+      }
+    }
+    return base;
   }
-  const en = firstText(genre?.en);
-  const zh = firstText(genre?.['zh-CN']);
-  return en && zh ? { en, 'zh-CN': zh } : null;
+  if (!genre || typeof genre !== 'object') return null;
+  const entries = Object.entries(genre)
+    .map(([locale, value]) => [locale, firstText(value)])
+    .filter(([, value]) => Boolean(value));
+  if (!entries.length) return null;
+  const result = Object.fromEntries(entries);
+  if (fallback && typeof fallback === 'object') {
+    for (const [k, v] of Object.entries(fallback)) {
+      const text = firstText(v);
+      if (text && !result[k]) result[k] = text;
+    }
+  }
+  return result.en && result['zh-CN'] ? result : null;
 }
 
 export function catalogCard(manifest, table, languages, { entry = manifest, registration, repo, updated,
   cover = null, playable = false } = {}) {
+  const cardLocales = localesFor(languages);
   return {
     ...listing(entry, table, cover, languages),
-    ...localCopy(manifest, table, registration),
-    covers: Object.fromEntries(locales.map((locale) => [locale, {
+    ...localCopy(manifest, table, registration, cardLocales),
+    covers: Object.fromEntries(cardLocales.map((locale) => [locale, {
       wide: cover ? { url: cover, titled: false } : null, portrait: null,
     }])),
     clip: null,
@@ -182,7 +203,7 @@ async function verifyOfflineClaims(directory, manifest) {
   }
 }
 
-async function media(directory, id, discovered) {
+async function media(directory, id, discovered, cardLocales = defaultLocales) {
   async function pick(names) {
     for (const name of names) {
       const file = `store/${name}`;
@@ -199,28 +220,37 @@ async function media(directory, id, discovered) {
     return art ? { url: art, titled: false } : null;
   }
 
-  const covers = Object.fromEntries(await Promise.all(locales.map(async (locale) => [locale, {
+  const covers = Object.fromEntries(await Promise.all(cardLocales.map(async (locale) => [locale, {
     wide: await cover(locale, '16x9'),
     portrait: await cover(locale, '3x4'),
   }])));
   return { covers, clip: await pick(['play.webp', 'play.gif']) };
 }
 
-function localCopy(manifest, table, registration) {
+function localCopy(manifest, table, registration, cardLocales = defaultLocales) {
   const fallback = Object.hasOwn(copy, manifest.id) ? copy[manifest.id] : {};
   const domain = {};
   const pitch = {};
-  for (const locale of locales) {
+  for (const locale of cardLocales) {
     const strings = table[locale];
     const localized = manifest.i18n?.copy?.[locale];
     const english = locale === 'en';
+    const chinese = locale === 'zh-CN';
+    const korean = locale === 'ko';
+    const fallbackDomain = typeof fallback.domain === 'string'
+      ? (chinese ? fallback.domain : undefined)
+      : fallback.domain?.[locale];
     domain[locale] = firstText(localized?.domain, manifest.domain?.[locale], strings?.domain,
-      english ? manifest.domain : manifest.domainZh, english ? manifest.subject : fallback.domain,
+      english ? manifest.domain : chinese ? manifest.domainZh : korean ? manifest.domainKo : undefined,
+      english ? manifest.subject : fallbackDomain,
       locale === (manifest.i18n?.default ?? 'en') ? registration?.domain ?? registration?.subject : undefined) ?? null;
     pitch[locale] = firstText(localized?.pitch, manifest.pitch?.[locale], manifest.tagline?.[locale],
-      english ? manifest.pitch : manifest.pitchZh, english ? manifest.tagline : manifest.taglineZh,
-      english ? manifest.subtitle : manifest.subtitleZh, strings?.pitch, strings?.['brief.pitch'],
-      fallback.pitch?.[locale], strings?.subtitle, english ? manifest.knowledgeGoal : manifest.knowledgeGoalZh) ?? null;
+      english ? manifest.pitch : chinese ? manifest.pitchZh : korean ? manifest.pitchKo : undefined,
+      english ? manifest.tagline : chinese ? manifest.taglineZh : korean ? manifest.taglineKo : undefined,
+      english ? manifest.subtitle : chinese ? manifest.subtitleZh : korean ? manifest.subtitleKo : undefined,
+      strings?.pitch, strings?.['brief.pitch'],
+      fallback.pitch?.[locale], strings?.subtitle,
+      english ? manifest.knowledgeGoal : chinese ? manifest.knowledgeGoalZh : korean ? manifest.knowledgeGoalKo : undefined) ?? null;
   }
   return { domain, pitch };
 }
@@ -261,7 +291,8 @@ async function launchPackage(directory, id, { publicRelease, warn, repo, history
   }
 
   const publicFiles = new Set();
-  const artwork = await media(directory, id, publicFiles);
+  const cardLocales = localesFor(languages);
+  const artwork = await media(directory, id, publicFiles, cardLocales);
   const documents = [];
   for (const [kind, candidates] of [
     ['environment', ['env-card.md']],
@@ -274,7 +305,7 @@ async function launchPackage(directory, id, { publicRelease, warn, repo, history
       break;
     }
   }
-  if (!artwork.covers.en.wide && !artwork.covers['zh-CN'].wide) warn(`${id}: no landscape cover yet`);
+  if (!Object.values(artwork.covers).some((entry) => entry?.wide)) warn(`${id}: no landscape cover yet`);
   const card = { ...catalogCard(manifest, table, languages, { repo, updated: history.gameUpdated(id) }), ...artwork, documents };
   return { game: manifest, directory, card, table, languages, publicFiles, html };
 }

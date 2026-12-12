@@ -102,3 +102,6 @@ body { touch-action: manipulation; user-select: none; -webkit-user-select: none;
 .brand > * { width: fit-content; }
 .brand-sub, .goal { text-shadow: 0 0 6px var(--ga-night), 0 1px 2px var(--ga-night); }
 .prompt, .coach { box-sizing: border-box; }
+
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }

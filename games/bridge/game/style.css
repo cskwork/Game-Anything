@@ -141,3 +141,6 @@ body:is(.tags-off, :has(#confirm:not([hidden]))) .hotspot:not(.prompted) .tag { 
 .bubble.under { transform: translate(-50%, 0); }
 .bubble.under::after { bottom: auto; top: -10px; border-top-color: transparent; border-bottom-color: var(--ga-ink); }
 .tool .cost canvas.icon { width: 12px; height: 12px; }
+
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }

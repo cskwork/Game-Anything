@@ -1,9 +1,11 @@
 // Locale tables for the page. Rules emit stable message keys; the view translates them.
 // The language can switch live without losing the flight.
 (() => {
+  const LOCALES = ['ko', 'en', 'zh-CN'];
   const params = new URLSearchParams(location.search);
   const base = document.currentScript.src;
-  let lang = params.get('lang') === 'zh-CN' ? 'zh-CN' : 'en';
+  const requested = params.get('lang');
+  let lang = LOCALES.includes(requested) ? requested : 'ko';
   let table = {};
   const listeners = [];
 

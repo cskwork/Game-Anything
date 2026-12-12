@@ -1,4 +1,5 @@
 import { createCourt, W, H } from './court.js';
+import ko from './i18n/ko.json' with { type: 'json' };
 import zh from './i18n/zh-CN.json' with { type: 'json' };
 import en from './i18n/en.json' with { type: 'json' };
 import { sfx, unlock, setMuted, isMuted } from './audio.js';
@@ -12,13 +13,28 @@ const kernel = window.GAKernel(window.GAME_RULES);
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const fast = params.get('fast') === '1';
-const lang = params.get('lang') === 'en' ? 'en' : 'zh-CN';
-const L = lang === 'en' ? en : zh;
+const LOCALES = ['ko', 'en', 'zh-CN'];
+const NEXT_LOCALE = { ko: 'en', en: 'zh-CN', 'zh-CN': 'ko' };
+const LOCALE_LABEL = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+const LOCALE_MAP = { ko, en, 'zh-CN': zh };
+const requestedLang = params.get('lang');
+let lang = LOCALES.includes(requestedLang) ? requestedLang : 'ko';
+let L = LOCALE_MAP[lang];
 const format = (text, fields) => text.replace(/\{(\w+)\}/g, (_, key) => fields[key]);
 const nameOf = (reason) => L.reasons[reason][0];
-document.documentElement.lang = lang;
-document.title = L.title;
-document.querySelectorAll('[data-copy]').forEach((el) => { el.textContent = L[el.dataset.copy]; });
+function syncStaticCopy() {
+  document.documentElement.lang = lang;
+  document.title = L.title;
+  document.querySelectorAll('[data-copy]').forEach((el) => { el.textContent = L[el.dataset.copy]; });
+  const nextLang = NEXT_LOCALE[lang] || 'en';
+  const langBtn = $('langBtn');
+  if (langBtn) {
+    langBtn.textContent = LOCALE_LABEL[nextLang];
+    langBtn.dataset.gaLocaleSwitch = nextLang;
+    langBtn.lang = nextLang;
+  }
+}
+syncStaticCopy();
 
 window.ga = createEnvironment();
 const stage = $('stage');
@@ -98,7 +114,7 @@ const caseButtons = CASES.map((trial, i) => {
   button.append(number, title, locked);
   button.addEventListener('click', () => selectCase(i));
   briefing.appendChild(button);
-  return { button, locked };
+  return { button, number, title, locked };
 });
 
 const witnesses = CASES.flatMap((trial) => trial.acts.map(({ witness }) => witness));
@@ -110,7 +126,7 @@ const tagEls = TAGS.map(([id, cls, role]) => {
   el.className = 'tag ' + cls;
   el.textContent = L.roles[role];
   $('tags').appendChild(el);
-  return [id, el];
+  return [id, el, role];
 });
 
 const storageKey = 'objection.receipt-completed';
@@ -776,6 +792,44 @@ $('mute').addEventListener('click', () => {
   setMuted(!isMuted());
   muteLabel();
 });
+$('langBtn').addEventListener('click', () => {
+  const prevTrial = trial;
+  const orderIdx = G.list.map((qs, a) => qs.map((item) => prevTrial.acts[a].questions.indexOf(item)));
+  const prevUnitsLen = G.units ? G.units.length : 1;
+  lang = NEXT_LOCALE[lang] || 'en';
+  L = LOCALE_MAP[lang];
+  const u = new URL(location.href); u.searchParams.set('lang', lang); history.replaceState(null, '', u);
+  syncStaticCopy();
+  muteLabel();
+  caseButtons.forEach(({ number, title }, i) => {
+    number.textContent = format(L.caseNumber, { number: i + 1 });
+    title.textContent = localizedTrial(CASES[i], lang).title;
+  });
+  tagEls.forEach(([, el, role]) => { el.textContent = L.roles[role]; });
+  selectCase(selected);
+  G.list = orderIdx.map((indices, a) => indices.map((i) => trial.acts[a].questions[i]));
+  hearts(); jury();
+  if (G.phase === 'actcard') {
+    $('actK').textContent = format(L.act, { current: G.a + 1, total: G.list.length });
+    $('actTitle').textContent = act().title;
+    $('actRule').innerHTML = act().rule;
+  } else if (active()) {
+    $('actTag').textContent = format(L.actShort, { n: G.a + 1 });
+    document.querySelectorAll('#reasonButtons .btn').forEach((b) => {
+      const id = b.dataset.r;
+      const key = reasons()[id]?.key ?? '';
+      b.innerHTML = `<kbd>${key}</kbd><span>${nameOf(id)}</span><small class="once" data-ga-limit="1/1">${L.once}</small>`;
+    });
+    fitGrounds();
+    const Q = q();
+    G.units = revealUnits(Q.text, lang);
+    G.shown = Math.round(G.shown / Math.max(1, prevUnitsLen) * G.units.length);
+    renderQuestion();
+    if (playedRecord && G.record) showRecord();
+  } else if (G.phase === 'end') {
+    end(false);
+  }
+});
 
 docket(params.get('case') === CASES[1].id && receiptComplete ? 1 : 0);
 kernel.api.reset(seed);
@@ -909,7 +963,7 @@ const header = $('case');
 const meters = $('meters');
 const mute = $('mute');
 const bubble = $('bubble');
-const labelObstacles = [header, meters, mute, bubble, ...['gallery', 'combo', 'lane', 'ruling', 'exhibit', 'coach'].map($)];
+const labelObstacles = [header, meters, mute, $('langBtn'), bubble, ...['gallery', 'combo', 'lane', 'ruling', 'exhibit', 'coach'].map($)];
 const intersects = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 function positionLabels() {

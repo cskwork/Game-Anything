@@ -1,7 +1,8 @@
 :root { --ink: #1d2747; --cream: #fff7e6; --paper: #fffdf6; --tomato: #e8483a; --red-ink: #ad2d25; --mustard: #f5c33b; --teal: #20716b; --sky: #6fb7e8; --shadow: 0 6px 0 var(--ink); }
 * { box-sizing: border-box; }
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
 html, body { margin: 0; height: 100%; background: #20283f; overflow: hidden;
-  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif; }
 #stage { position: absolute; left: 50%; top: 50%; width: 1440px; height: 900px; transform-origin: 50% 50%; overflow: hidden; }
 canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
 #ui { position: absolute; inset: 0; }
@@ -38,6 +39,8 @@ button { font-family: inherit; cursor: pointer; }
 #mute svg { width: 26px; height: 26px; fill: none; stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 #mute .spk { fill: var(--ink); }
 #mute .off, #mute.muted .on { display: none; } #mute.muted .off { display: inline; }
+#langBtn { position: absolute; right: 74px; top: 132px; bottom: auto; min-width: 54px; min-height: 44px; padding: 0 10px; z-index: 15; box-shadow: 0 4px 0 var(--ink); }
+#stage:is([data-phase="intro"], [data-phase="actcard"], [data-phase="end"]) #langBtn { right: 22px; top: 20px; }
 
 .bubble { transform: translate(-50%, calc(-100% - 18px)); max-width: 500px; min-width: 220px; padding: 14px 18px 14px; font-size: 22px; font-weight: 700; line-height: 1.45; display: none; z-index: 3; }
 .bubble.on { display: block; }
@@ -250,6 +253,8 @@ body.four #lane { width: 1060px; } body.four .btn { font-size: 19px; padding-lef
   .jury-track { height: 15px; border-width: 2px; min-width: 44px; }
   .jnum, .mrow .warn { font-size: 10px; } .jnum b { font-size: 11px; }
   #mute { right: 0; bottom: -50px; }
+  #langBtn { right: 58px; top: 100px; min-height: 40px; font-size: 12px; }
+  #stage:is([data-phase="intro"], [data-phase="actcard"], [data-phase="end"]) #langBtn { right: 8px; top: 8px; }
   /* The live-stream chat floats over the courtroom on phones, like a streaming overlay. */
   #ui #gallery { left: 8px; top: auto; bottom: calc(22px + var(--lane-height, 0px)); padding: 0; width: 63%;
     background: none; border: 0; box-shadow: none; pointer-events: none; }

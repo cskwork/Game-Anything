@@ -889,12 +889,17 @@
     if (id && K.api.legalActions().some((a) => a.id === id)) { e.preventDefault(); press(id, false); }
   });
   $('replay').addEventListener('click', () => { K.api.reset((K.S.seed % 100000) + 1); });
-  $('lang').textContent = t('lang');
+  const LOCALES = ['ko', 'en', 'zh-CN'];
+  const LOCALE_LABELS = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+  const nextLocale = LOCALES[(LOCALES.indexOf(LANG) + 1) % LOCALES.length];
+  $('lang').textContent = LOCALE_LABELS[nextLocale];
+  $('lang').setAttribute('data-ga-locale-switch', nextLocale);
+  $('lang').lang = nextLocale;
   $('lang').setAttribute('aria-label', t('lang.label'));
   $('lang').addEventListener('click', () => {
     try { sessionStorage.setItem('orbit.switch', JSON.stringify(K.api.snapshot())); } catch { /* storage off: the switch starts a new run */ }
     const q = new URLSearchParams(location.search);
-    q.set('lang', LANG === 'zh-CN' ? 'en' : 'zh-CN');
+    q.set('lang', nextLocale);
     q.set('seed', String(K.S.seed));
     location.search = q.toString();
   });

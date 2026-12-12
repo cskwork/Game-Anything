@@ -25,10 +25,11 @@
   },
   "i18n": {
     "locales": [
-      "zh-CN",
-      "en"
+      "ko",
+      "en",
+      "zh-CN"
     ],
-    "default": "zh-CN",
+    "default": "ko",
     "dir": "game/i18n",
     "viewports": {
       "phone": {

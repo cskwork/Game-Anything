@@ -16,7 +16,7 @@
   --br-6px-22px-6px-22px: 6px 22px 6px 22px;
   --br-8px-26px-8px-26px: 8px 26px 8px 26px;
   --br-999px: 999px;
-  --ff-iowan-old-style-palatino-lin: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
+  --ff-iowan-old-style-palatino-lin: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Songti SC", "STSong", "Noto Serif CJK SC", "Source Han Serif SC", serif;
   --fs-1-02em: 1.02em;
   --fs-7em: .7em;
   --fs-calc-clamp-13px-1-9vh-22px-1: calc(clamp(13px, 1.9vh, 22px) * 1.35);
@@ -147,3 +147,6 @@ body.portrait .spot .tag { flex-direction: column; line-height: var(--lh-1-1); }
 body.portrait .speech, body.portrait .think, body.portrait .confirm { box-sizing: border-box; max-width: calc(50vw - 9px); }
 .spot .tag.low { bottom: -4.2em; }
 body.portrait #foot { bottom: 4px; }
+
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }

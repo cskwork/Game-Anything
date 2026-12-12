@@ -37,3 +37,11 @@ button { touch-action: none; }
   .bottom { align-items: end; }
   .meters { flex-wrap: wrap; justify-content: end; }
 }
+
+/* Korean typography */
+:root[lang='ko'] {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+:root[lang='ko'] :is(em, i) { font-style: normal; font-weight: 600; }

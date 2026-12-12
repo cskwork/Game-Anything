@@ -45,3 +45,11 @@ body { margin: 0; height: 100dvh; overflow: hidden; background: #f6e7cc; color: 
   padding-inline: 3px; font-size: 18px; line-height: 1.2; }
 .hotspot [data-ga-preview] { top: calc(100% - 2px); }
 .hotspot [data-ga-limit] { top: calc(100% + 18px); }
+
+/* Korean typography */
+:root[lang='ko'] {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+:root[lang='ko'] :is(em, i) { font-style: normal; font-weight: 600; }

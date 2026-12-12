@@ -423,8 +423,14 @@
     const st = K.api.status();
     legalNow = legal();
     const d = deskP();
-    // HUD (the switch shows the other language's own name)
-    setText($('lang'), I.lang === 'en' ? '中文' : 'EN');
+    // HUD (the switch shows the next language's own name)
+    const NEXT_LOCALE = { ko: 'en', en: 'zh-CN', 'zh-CN': 'ko' };
+    const LOCALE_LABEL = { ko: '한국어', en: 'EN', 'zh-CN': '中文' };
+    const nextLang = NEXT_LOCALE[I.lang] || 'en';
+    const langBtn = $('lang');
+    setText(langBtn, LOCALE_LABEL[nextLang]);
+    langBtn.dataset.gaLocaleSwitch = nextLang;
+    langBtn.lang = nextLang;
     setText($('clock'), clockText(s.tick));
     setText($('waiting-n'), t('hud.waiting', { n: s.line.length + (d ? 1 : 0) }));
     const strikes = $('strikes');
@@ -563,7 +569,8 @@
     else if (k === 'w') act('wait');
     else if ((k === 'enter' || k === ' ') && legalNow.has('assess')) { e.preventDefault(); act('assess'); }
   });
-  $('lang').addEventListener('click', () => { I.set(I.lang === 'en' ? 'zh-CN' : 'en'); resize(); syncDOM(performance.now()); });
+  const NEXT_LOCALE_CLICK = { ko: 'en', en: 'zh-CN', 'zh-CN': 'ko' };
+  $('lang').addEventListener('click', () => { I.set(NEXT_LOCALE_CLICK[I.lang] || 'en'); resize(); syncDOM(performance.now()); });
   $('e-retry').addEventListener('click', () => { K.api.reset(K.S.seed); syncDOM(performance.now()); });
   $('e-next').addEventListener('click', () => {
     const seed = (K.S.seed % 1000000) + 1;

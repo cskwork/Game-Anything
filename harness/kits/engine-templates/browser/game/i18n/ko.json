@@ -1,0 +1,20 @@
+{
+  "title": "새 게임",
+  "action.tend": "돌보기",
+  "action.retry": "다시 하기",
+  "action.wait": "하루 마감",
+  "keeper.start": "왼쪽 밭부터 시작하세요.",
+  "keeper.growing": "잘 자라고 있어요.",
+  "keeper.harvest": "수확!",
+  "keeper.newDay": "새 아침이 밝았습니다.",
+  "hud.season": "{day}/{days}일차",
+  "ending.won": "수확 성공",
+  "ending.lost": "서리가 내려 작물을 잃었습니다. 목표 수확량에 미달했습니다.",
+  "subtitle": "서리까지 열흘",
+  "goal.start": "서리가 내리기 전에 작물 {target}개를 수확하세요.",
+  "goal.next": "가장 키가 큰 작물부터 물을 주세요.",
+  "hud.harvest": "수확",
+  "hud.warning": "오늘 마감",
+  "hud.harvestGain": "수확 +1",
+  "hud.growthGain": "성장 +1"
+}

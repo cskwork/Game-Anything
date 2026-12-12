@@ -1,5 +1,7 @@
 /* Layout only. Colours, type and borders come from the pack tokens (palette overridden in style-pack/overrides.json). */
 html, body { margin: 0; min-height: 100dvh; height: 100dvh; overflow: hidden; background: var(--ga-sky); }
+:root[lang="ko"] { word-break: keep-all; overflow-wrap: break-word; }
+:root[lang="ko"] :is(em, i) { font-style: normal; font-weight: 600; }
 body { -webkit-tap-highlight-color: transparent; }
 #world { position: fixed; inset: 0; overflow: hidden; }
 #stage { position: absolute; left: 0; top: 0; image-rendering: pixelated; image-rendering: crisp-edges; }

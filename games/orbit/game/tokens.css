@@ -13,7 +13,7 @@
   --c-paper-hi: #FFF4DA;
   --c-meet: #9FD3C7;
   --c-disabled: #8E9AA3;
-  --font-family: "Barlow Condensed", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-family: "Barlow Condensed", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
   --weight-bold: 700;
   --type-small: 12px;
   --type-body: max(12px, 1.72vh);

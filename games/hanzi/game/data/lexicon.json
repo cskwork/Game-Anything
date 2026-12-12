@@ -7,182 +7,208 @@
       "full": "水",
       "sound": "shuǐ",
       "en": "water",
-      "zh": "水"
+      "zh": "水",
+      "ko": "물"
     },
     "sun": {
       "glyph": "日",
       "full": "日",
       "sound": "rì",
       "en": "sun",
-      "zh": "太阳"
+      "zh": "太阳",
+      "ko": "해"
     },
     "heart": {
       "glyph": "忄",
       "full": "心",
       "sound": "xīn",
       "en": "heart",
-      "zh": "心"
+      "zh": "心",
+      "ko": "마음"
     },
     "speech": {
       "glyph": "讠",
       "full": "言",
       "sound": "yán",
       "en": "speech",
-      "zh": "说话"
+      "zh": "说话",
+      "ko": "말"
     },
     "eye": {
       "glyph": "目",
       "full": "目",
       "sound": "mù",
       "en": "eye",
-      "zh": "眼睛"
+      "zh": "眼睛",
+      "ko": "눈"
     },
     "rice": {
       "glyph": "米",
       "full": "米",
       "sound": "mǐ",
       "en": "rice",
-      "zh": "米粒"
+      "zh": "米粒",
+      "ko": "쌀"
     },
     "hand": {
       "glyph": "扌",
       "full": "手",
       "sound": "shǒu",
       "en": "hand",
-      "zh": "手"
+      "zh": "手",
+      "ko": "손"
     },
     "foot": {
       "glyph": "足",
       "full": "足",
       "sound": "zú",
       "en": "foot",
-      "zh": "脚"
+      "zh": "脚",
+      "ko": "발"
     },
     "fire": {
       "glyph": "火",
       "full": "火",
       "sound": "huǒ",
       "en": "fire",
-      "zh": "火"
+      "zh": "火",
+      "ko": "불"
     },
     "food": {
       "glyph": "饣",
       "full": "食",
       "sound": "shí",
       "en": "food",
-      "zh": "吃食"
+      "zh": "吃食",
+      "ko": "음식"
     },
     "cloth": {
       "glyph": "衤",
       "full": "衣",
       "sound": "yī",
       "en": "clothes",
-      "zh": "衣服"
+      "zh": "衣服",
+      "ko": "옷"
     },
     "woman": {
       "glyph": "女",
       "full": "女",
       "sound": "nǚ",
       "en": "woman",
-      "zh": "女子"
+      "zh": "女子",
+      "ko": "여자"
     },
     "silk": {
       "glyph": "纟",
       "full": "糸",
       "sound": "sī",
       "en": "silk",
-      "zh": "丝线"
+      "zh": "丝线",
+      "ko": "실"
     },
     "grass": {
       "glyph": "艹",
       "full": "艸",
       "sound": "cǎo",
       "en": "plants",
-      "zh": "草木"
+      "zh": "草木",
+      "ko": "풀"
     },
     "person": {
       "glyph": "亻",
       "full": "人",
       "sound": "rén",
       "en": "person",
-      "zh": "人"
+      "zh": "人",
+      "ko": "사람"
     },
     "tree": {
       "glyph": "木",
       "full": "木",
       "sound": "mù",
       "en": "tree",
-      "zh": "树木"
+      "zh": "树木",
+      "ko": "나무"
     },
     "small": {
       "glyph": "小",
       "full": "小",
       "sound": "xiǎo",
       "en": "small",
-      "zh": "小"
+      "zh": "小",
+      "ko": "작다"
     },
     "field": {
       "glyph": "田",
       "full": "田",
       "sound": "tián",
       "en": "field",
-      "zh": "田地"
+      "zh": "田地",
+      "ko": "밭"
     },
     "qing": {
       "glyph": "青",
       "full": "青",
       "sound": "qīng",
       "en": "blue-green",
-      "zh": "青色"
+      "zh": "青色",
+      "ko": "푸르다"
     },
     "bao": {
       "glyph": "包",
       "full": "包",
       "sound": "bāo",
       "en": "wrap",
-      "zh": "包裹"
+      "zh": "包裹",
+      "ko": "싸다"
     },
     "ma": {
       "glyph": "马",
       "full": "马",
       "sound": "mǎ",
       "en": "horse",
-      "zh": "马"
+      "zh": "马",
+      "ko": "말"
     },
     "fang": {
       "glyph": "方",
       "full": "方",
       "sound": "fāng",
       "en": "square",
-      "zh": "方形"
+      "zh": "方形",
+      "ko": "네모"
     },
     "gong": {
       "glyph": "工",
       "full": "工",
       "sound": "gōng",
       "en": "work",
-      "zh": "做工"
+      "zh": "做工",
+      "ko": "일"
     },
     "moon": {
       "glyph": "月",
       "full": "月",
       "sound": "yuè",
       "en": "moon",
-      "zh": "月亮"
+      "zh": "月亮",
+      "ko": "달"
     },
     "power": {
       "glyph": "力",
       "full": "力",
       "sound": "lì",
       "en": "strength",
-      "zh": "力气"
+      "zh": "力气",
+      "ko": "힘"
     },
     "big": {
       "glyph": "大",
       "full": "大",
       "sound": "dà",
       "en": "big",
-      "zh": "大"
+      "zh": "大",
+      "ko": "크다"
     }
   },
   "beats": [
@@ -255,223 +281,260 @@
       "py": "qīng",
       "level": 1,
       "en": "clear",
-      "zh": "清澈"
+      "zh": "清澈",
+      "ko": "맑다"
     },
     "泡": {
       "py": "pào",
       "level": 1,
       "en": "bubble, steep",
-      "zh": "泡茶"
+      "zh": "泡茶",
+      "ko": "거품, 우리다"
     },
     "晴": {
       "py": "qíng",
       "level": 1,
       "en": "sunny",
-      "zh": "晴天"
+      "zh": "晴天",
+      "ko": "맑은 날"
     },
     "情": {
       "py": "qíng",
       "level": 1,
       "en": "feeling",
-      "zh": "感情"
+      "zh": "感情",
+      "ko": "감정"
     },
     "请": {
       "py": "qǐng",
       "level": 1,
       "en": "invite, please",
-      "zh": "邀请"
+      "zh": "邀请",
+      "ko": "초대, 부탁"
     },
     "睛": {
       "py": "jīng",
       "level": 1,
       "en": "eyeball",
-      "zh": "眼睛"
+      "zh": "眼睛",
+      "ko": "눈동자"
     },
     "精": {
       "py": "jīng",
       "level": 1,
       "en": "polished, fine",
-      "zh": "精米"
+      "zh": "精米",
+      "ko": "정교, 도정"
     },
     "抱": {
       "py": "bào",
       "level": 1,
       "en": "hug",
-      "zh": "拥抱"
+      "zh": "拥抱",
+      "ko": "안다"
     },
     "扛": {
       "py": "káng",
       "level": 1,
       "en": "shoulder a load",
-      "zh": "扛起"
+      "zh": "扛起",
+      "ko": "메다"
     },
     "跑": {
       "py": "pǎo",
       "level": 1,
       "en": "run",
-      "zh": "奔跑"
+      "zh": "奔跑",
+      "ko": "달리다"
     },
     "炮": {
       "py": "pào",
       "level": 1,
       "en": "firecracker, cannon",
-      "zh": "鞭炮"
+      "zh": "鞭炮",
+      "ko": "폭죽, 대포"
     },
     "饱": {
       "py": "bǎo",
       "level": 1,
       "en": "full (fed)",
-      "zh": "吃饱"
+      "zh": "吃饱",
+      "ko": "배부르다"
     },
     "袍": {
       "py": "páo",
       "level": 1,
       "en": "robe",
-      "zh": "长袍"
+      "zh": "长袍",
+      "ko": "두루마기"
     },
     "妈": {
       "py": "mā",
       "level": 1,
       "en": "mum",
-      "zh": "妈妈"
+      "zh": "妈妈",
+      "ko": "엄마"
     },
     "妨": {
       "py": "fáng",
       "level": 1,
       "en": "hinder",
-      "zh": "妨碍"
+      "zh": "妨碍",
+      "ko": "방해"
     },
     "纺": {
       "py": "fǎng",
       "level": 1,
       "en": "spin thread",
-      "zh": "纺纱"
+      "zh": "纺纱",
+      "ko": "실 잣기"
     },
     "红": {
       "py": "hóng",
       "level": 1,
       "en": "red",
-      "zh": "红色"
+      "zh": "红色",
+      "ko": "빨강"
     },
     "苞": {
       "py": "bāo",
       "level": 1,
       "en": "flower bud",
-      "zh": "花苞"
+      "zh": "花苞",
+      "ko": "꽃봉오리"
     },
     "芳": {
       "py": "fāng",
       "level": 1,
       "en": "fragrant",
-      "zh": "芬芳"
+      "zh": "芬芳",
+      "ko": "향기롭다"
     },
     "休": {
       "py": "xiū",
       "level": 1,
       "en": "rest",
-      "zh": "休息"
+      "zh": "休息",
+      "ko": "쉬다"
     },
     "伙": {
       "py": "huǒ",
       "level": 1,
       "en": "meals, mates",
-      "zh": "伙食"
+      "zh": "伙食",
+      "ko": "식사, 동료"
     },
     "仂": {
       "py": "lè",
       "level": 2,
       "en": "remainder",
-      "zh": "余数（古）"
+      "zh": "余数（古）",
+      "ko": "나머지"
     },
     "果": {
       "py": "guǒ",
       "level": 1,
       "en": "fruit",
-      "zh": "水果"
+      "zh": "水果",
+      "ko": "과일"
     },
     "杲": {
       "py": "gǎo",
       "level": 2,
       "en": "bright (sun over tree)",
-      "zh": "日出明亮"
+      "zh": "日出明亮",
+      "ko": "밝다(나무 위 해)"
     },
     "杳": {
       "py": "yǎo",
       "level": 2,
       "en": "dim (sun under tree)",
-      "zh": "幽暗深远"
+      "zh": "幽暗深远",
+      "ko": "어둡다(나무 아래 해)"
     },
     "明": {
       "py": "míng",
       "level": 1,
       "en": "bright",
-      "zh": "明亮"
+      "zh": "明亮",
+      "ko": "밝다"
     },
     "炅": {
       "py": "jiǒng",
       "level": 2,
       "en": "brilliance",
-      "zh": "光明"
+      "zh": "光明",
+      "ko": "빛나다"
     },
     "林": {
       "py": "lín",
       "level": 1,
       "en": "woods",
-      "zh": "树林"
+      "zh": "树林",
+      "ko": "숲"
     },
     "杰": {
       "py": "jié",
       "level": 1,
       "en": "hero",
-      "zh": "杰出"
+      "zh": "杰出",
+      "ko": "영웅"
     },
     "朸": {
       "py": "lì",
       "level": 3,
       "en": "wood grain",
-      "zh": "木纹"
+      "zh": "木纹",
+      "ko": "나무결"
     },
     "杕": {
       "py": "dì",
       "level": 3,
       "en": "lone tree",
-      "zh": "孤树"
+      "zh": "孤树",
+      "ko": "외로운 나무"
     },
     "炎": {
       "py": "yán",
       "level": 1,
       "en": "blazing",
-      "zh": "炎热"
+      "zh": "炎热",
+      "ko": "타오르다"
     },
     "肖": {
       "py": "xiào",
       "level": 1,
       "en": "resemble",
-      "zh": "相似"
+      "zh": "相似",
+      "ko": "닮다"
     },
     "尖": {
       "py": "jiān",
       "level": 1,
       "en": "pointed",
-      "zh": "尖锐"
+      "zh": "尖锐",
+      "ko": "뾰족하다"
     },
     "胃": {
       "py": "wèi",
       "level": 1,
       "en": "stomach",
-      "zh": "肠胃"
+      "zh": "肠胃",
+      "ko": "위장"
     },
     "男": {
       "py": "nán",
       "level": 1,
       "en": "man",
-      "zh": "男子"
+      "zh": "男子",
+      "ko": "남자"
     },
     "奋": {
       "py": "fèn",
       "level": 1,
       "en": "strive",
-      "zh": "奋斗"
+      "zh": "奋斗",
+      "ko": "분발하다"
     }
   },
   "pairs": {
@@ -595,7 +658,8 @@
       "kind": "xing-sheng",
       "who": "tea",
       "word": "□茶",
-      "hint": "clear, as in clear tea"
+      "hint": "clear, as in clear tea",
+      "hintKo": "맑은 차의 ‘맑다’"
     },
     {
       "c": "泡",
@@ -605,7 +669,8 @@
       "kind": "xing-sheng",
       "who": "tea",
       "word": "□茶",
-      "hint": "to steep, as in steeping tea"
+      "hint": "to steep, as in steeping tea",
+      "hintKo": "차를 우리다"
     },
     {
       "c": "情",
@@ -615,7 +680,8 @@
       "kind": "xing-sheng",
       "who": "tea",
       "word": "热□",
-      "hint": "warm feeling"
+      "hint": "warm feeling",
+      "hintKo": "따뜻한 감정"
     },
     {
       "c": "请",
@@ -625,7 +691,8 @@
       "kind": "xing-sheng",
       "who": "tea",
       "word": "□客",
-      "hint": "to invite guests"
+      "hint": "to invite guests",
+      "hintKo": "손님을 초대하다"
     },
     {
       "c": "晴",
@@ -635,7 +702,8 @@
       "kind": "xing-sheng",
       "who": "kid",
       "word": "□天",
-      "hint": "sunny, as in a sunny day"
+      "hint": "sunny, as in a sunny day",
+      "hintKo": "맑은 날의 ‘맑다’"
     },
     {
       "c": "睛",
@@ -645,7 +713,8 @@
       "kind": "xing-sheng",
       "who": "herb",
       "word": "眼□",
-      "hint": "eyeball"
+      "hint": "eyeball",
+      "hintKo": "눈동자"
     },
     {
       "c": "精",
@@ -655,7 +724,8 @@
       "kind": "xing-sheng",
       "who": "cook",
       "word": "□米",
-      "hint": "polished, as in polished rice"
+      "hint": "polished, as in polished rice",
+      "hintKo": "곱게 찧은 쌀"
     },
     {
       "c": "抱",
@@ -665,7 +735,8 @@
       "kind": "xing-sheng",
       "who": "kid",
       "word": "拥□",
-      "hint": "to hug"
+      "hint": "to hug",
+      "hintKo": "안아 주다"
     },
     {
       "c": "跑",
@@ -675,7 +746,8 @@
       "kind": "xing-sheng",
       "who": "kid",
       "word": "赛□",
-      "hint": "to run a race"
+      "hint": "to run a race",
+      "hintKo": "달리기 경주"
     },
     {
       "c": "炮",
@@ -685,7 +757,8 @@
       "kind": "xing-sheng",
       "who": "smith",
       "word": "鞭□",
-      "hint": "firecracker"
+      "hint": "firecracker",
+      "hintKo": "폭죽"
     },
     {
       "c": "饱",
@@ -695,7 +768,8 @@
       "kind": "xing-sheng",
       "who": "cook",
       "word": "吃□",
-      "hint": "full after a meal"
+      "hint": "full after a meal",
+      "hintKo": "식사 후 배부르다"
     },
     {
       "c": "袍",
@@ -705,7 +779,8 @@
       "kind": "xing-sheng",
       "who": "tailor",
       "word": "长□",
-      "hint": "long robe"
+      "hint": "long robe",
+      "hintKo": "긴 두루마기"
     },
     {
       "c": "妈",
@@ -715,7 +790,8 @@
       "kind": "xing-sheng",
       "who": "kid",
       "word": "□妈",
-      "hint": "mum"
+      "hint": "mum",
+      "hintKo": "엄마"
     },
     {
       "c": "纺",
@@ -725,7 +801,8 @@
       "kind": "xing-sheng",
       "who": "tailor",
       "word": "□纱",
-      "hint": "to spin thread"
+      "hint": "to spin thread",
+      "hintKo": "실을 잣다"
     },
     {
       "c": "芳",
@@ -735,7 +812,8 @@
       "kind": "xing-sheng",
       "who": "herb",
       "word": "芬□",
-      "hint": "fragrant"
+      "hint": "fragrant",
+      "hintKo": "향기롭다"
     },
     {
       "c": "红",
@@ -745,7 +823,8 @@
       "kind": "xing-sheng",
       "who": "tailor",
       "word": "□布",
-      "hint": "red, as in red cloth"
+      "hint": "red, as in red cloth",
+      "hintKo": "붉은 천의 ‘붉다’"
     },
     {
       "c": "苞",
@@ -755,7 +834,8 @@
       "kind": "xing-sheng",
       "who": "herb",
       "word": "花□",
-      "hint": "flower bud"
+      "hint": "flower bud",
+      "hintKo": "꽃봉오리"
     },
     {
       "c": "扛",
@@ -765,7 +845,8 @@
       "kind": "xing-sheng",
       "who": "smith",
       "word": "□起",
-      "hint": "to shoulder a load"
+      "hint": "to shoulder a load",
+      "hintKo": "어깨에 메다"
     },
     {
       "c": "休",
@@ -775,7 +856,8 @@
       "kind": "hui-yi",
       "who": "smith",
       "word": "□息",
-      "hint": "to rest"
+      "hint": "to rest",
+      "hintKo": "쉬다"
     },
     {
       "c": "明",
@@ -785,7 +867,8 @@
       "kind": "hui-yi",
       "who": "tea",
       "word": "□亮",
-      "hint": "bright"
+      "hint": "bright",
+      "hintKo": "밝다"
     },
     {
       "c": "林",
@@ -795,7 +878,8 @@
       "kind": "hui-yi",
       "who": "herb",
       "word": "树□",
-      "hint": "woods"
+      "hint": "woods",
+      "hintKo": "숲"
     },
     {
       "c": "炎",
@@ -805,7 +889,8 @@
       "kind": "hui-yi",
       "who": "cook",
       "word": "□热",
-      "hint": "blazing hot"
+      "hint": "blazing hot",
+      "hintKo": "몹시 뜨겁다"
     },
     {
       "c": "尖",
@@ -815,7 +900,8 @@
       "kind": "hui-yi",
       "who": "smith",
       "word": "□刀",
-      "hint": "pointed, as in a pointed knife"
+      "hint": "pointed, as in a pointed knife",
+      "hintKo": "뾰족한 칼의 ‘뾰족하다’"
     },
     {
       "c": "男",
@@ -825,7 +911,8 @@
       "kind": "hui-yi",
       "who": "tailor",
       "word": "□装",
-      "hint": "man, as in menswear"
+      "hint": "man, as in menswear",
+      "hintKo": "남성복의 ‘남자’"
     },
     {
       "c": "伙",
@@ -835,7 +922,8 @@
       "kind": "xing-sheng",
       "who": "cook",
       "word": "□食",
-      "hint": "canteen meals"
+      "hint": "canteen meals",
+      "hintKo": "식당 식사"
     }
   ],
   "shuowen": {
